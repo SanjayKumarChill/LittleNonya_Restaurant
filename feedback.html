@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+
+<html data-lang="en" lang="en">
+<head>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("ln-ui-lang");
+    if (l === "zh") {
+      document.documentElement.lang = "zh-Hans";
+      document.documentElement.setAttribute("data-lang", "zh");
+    }
+  } catch (err) {}
+})();
+</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-zh="反馈 · Little Nonya">Feedback &middot; Little Nonya</title>
+<meta content="A short Little Nonya feedback form for the table. It does not send anywhere. The Google review link is still to be confirmed." name="description"/>
+<meta content="#12352b" name="theme-color"/>
+<link href="favicon.ico" rel="icon"/>
+<link href="images/brand/apple-touch.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Noto+Serif+SC:wght@500;600&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+</head>
+<meta property="og:image" content="https://little-nonya.apps.grok.bot/__cursor/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cursor">
+<meta name="twitter:card" content="summary_large_image"><body class="scan-page">
+<a class="skip" data-zh="跳到正文" href="#main">Skip to content</a>
+<header class="scan-bar">
+<a class="scan-brand" href="index.html">
+<img alt="" height="315" src="images/brand/monogram-gold.png" width="281"/>
+<span class="scan-name">
+<strong>Little Nonya</strong>
+<span lang="zh-Hans">娘惹园</span>
+</span>
+</a>
+<div aria-label="Language" data-zh-aria="语言" class="lang-toggle" role="group">
+<button aria-pressed="true" data-lang-choice="en" type="button">EN</button>
+<button aria-pressed="false" data-lang-choice="zh" type="button">中文</button>
+</div>
+<a class="scan-site" data-zh="网站" href="index.html">Website</a>
+</header>
+<main id="main">
+<header class="scan-intro">
+<div class="wrap">
+<p class="eyebrow" data-zh="席上">From the table</p>
+<h1 data-zh="给厨房的一句话">A note for the kitchen</h1>
+<p data-zh="关于这次用餐的几句话。表格留在这一页。不发送邮件，也不发布评价。">A few words about the visit. This form stays on the page. It does not send email, and it does not post a review.</p>
+</div>
+</header>
+<section class="section" id="feedback" style="padding-top:0.2rem">
+<div class="wrap">
+<div class="panel">
+<span class="tag" data-zh="待确认">To be confirmed</span>
+<h2 data-zh="Google 评价">Google review</h2>
+<p data-zh="Google 评价链接待确认。没有提供评价地址，所以这一页不链接到 Google。">Google review link to be confirmed. No review address was provided, so this page does not link to Google.</p>
+</div>
+<div class="panel" style="margin-top:1rem">
+<p class="eyebrow" data-zh="仅为原型">Prototype only</p>
+<h2 data-zh="反馈">Feedback</h2>
+<form action="feedback.html#feedback" id="feedback-form" method="post" onsubmit="return false;">
+<label data-zh="这次用餐如何？" for="mood">How was the visit?</label>
+<select id="mood" name="mood">
+<option data-zh="很满意" value="pleasure">A pleasure</option>
+<option data-zh="还可以" value="fine">It was fine</option>
+<option data-zh="有些不足" value="off">Something was off</option>
+<option data-zh="不想说" value="unsure">Prefer not to say</option>
+</select>
+<label data-zh="留言" for="note">A note</label>
+<textarea data-zh-placeholder="菜、房间，或想告诉厨房的话。" id="note" name="note" placeholder="The dish, the room, or anything you would like the kitchen to know." required=""></textarea>
+<label data-zh="姓名（可选）" for="guest">Name, if you wish</label>
+<input autocomplete="name" id="guest" name="name" type="text"/>
+<p class="form-note" data-zh="提交后只在本页留下摘要。不会储存，也不会送出。">Submitting keeps a summary on this page only. Nothing is stored or sent.</p>
+<button class="btn" data-zh="留下反馈" type="submit">Leave feedback</button>
+</form>
+<div class="form-success" hidden="" id="feedback-result" tabindex="-1"></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="scan-foot">
+<p data-zh="Little Nonya &middot; 娘惹园">Little Nonya &middot; <span lang="zh-Hans">娘惹园</span></p>
+<p><a data-zh="菜单" href="table-menu.html">Menu</a> &middot; <a data-zh="桌牌" href="table-qr.html">Table cards</a> &middot; <a data-zh="隐私" href="privacy.html">Privacy</a></p>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

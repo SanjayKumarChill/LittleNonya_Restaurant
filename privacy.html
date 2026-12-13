@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html data-lang="en" lang="en">
+<head>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("ln-ui-lang");
+    if (l === "zh") {
+      document.documentElement.lang = "zh-Hans";
+      document.documentElement.setAttribute("data-lang", "zh");
+    }
+  } catch (err) {}
+})();
+</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-zh="隐私 · Little Nonya">Privacy &middot; Little Nonya</title>
+<meta content="Privacy note for the Little Nonya prototype. The enquiry form does not send or store personal data." name="description"/>
+<meta content="#12352b" name="theme-color"/>
+<link href="favicon.ico" rel="icon"/>
+<link href="images/brand/apple-touch.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Noto+Serif+SC:wght@500;600&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+</head>
+<meta property="og:image" content="https://little-nonya.apps.grok.bot/__cursor/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cursor">
+<meta name="twitter:card" content="summary_large_image"><body>
+<a class="skip" data-zh="跳到正文" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="index.html">
+<img alt="" height="315" src="images/brand/monogram-gold.png" width="281"/>
+<span class="brand-name">
+<span class="brand-en">Little Nonya</span>
+<span class="brand-cn" lang="zh-Hans">娘惹园</span>
+</span>
+</a>
+<button aria-controls="site-nav" aria-expanded="false" class="nav-toggle" type="button">
+<span class="sr-only" data-zh="打开导航">Open navigation</span>
+<span aria-hidden="true" class="bars"></span>
+</button>
+<nav aria-label="Primary" data-zh-aria="主导航" class="site-nav" id="site-nav">
+<a data-zh="首页" href="index.html">Home</a>
+<a data-zh="菜单" href="menu.html">Menu</a>
+<a data-zh="特选" href="specials.html">Specials</a>
+<a data-zh="我们的故事" href="story.html">Our Story</a>
+<a data-zh="体验" href="experiences.html">Experiences</a>
+<a data-zh="图集" href="gallery.html">Gallery</a>
+<a data-zh="桌牌二维码" href="table-qr.html">Table QR</a>
+</nav>
+<div aria-label="Language" data-zh-aria="语言" class="lang-toggle" role="group">
+<button aria-pressed="true" data-lang-choice="en" type="button">EN</button>
+<button aria-pressed="false" data-lang-choice="zh" type="button">中文</button>
+</div>
+<a class="btn btn-small header-cta" data-zh="到店 / 预订" href="visit.html">Visit / Reserve</a>
+</div>
+</header>
+<main id="main">
+<header class="page-hero">
+<div class="wrap prose">
+<p class="eyebrow" data-zh="隐私">Privacy</p>
+<h1 data-zh="关于这个原型">A note for this prototype</h1>
+<p data-zh="这个网站是供客户审看的原型，还不是完成的 Little Nonya 网站。">This website is a prototype for client review. It is not the finished Little Nonya site.</p>
+<h2 data-zh="咨询表与反馈表">The enquiry form and the feedback form</h2>
+<p data-zh="到店页的表格，以及桌牌打开的反馈表，都只在浏览器里运行。提交任何一份都不会发邮件、不会呼叫服务器，也不会把姓名或文字写入数据库。之后看到的短摘要留在那一页，直到离开或刷新。WhatsApp 按钮不会打开对话，因为号码尚未确认。">The form on the Visit page, and the feedback form opened from the table card, run in the browser only. Submitting either one does not send email, does not call a server, and does not write your name or words into a database. The short summary you see afterwards stays on that page until you leave or refresh. The WhatsApp button does not open a chat, because no number has been confirmed.</p>
+<h2 data-zh="正式公开之前">Before a public launch</h2>
+<p data-zh="若餐厅日后为预订或咨询收集姓名、邮箱或电话，在新加坡的客人应看到一份正式的隐私说明。收集个人资料时适用个人资料保护法令。那份说明还没有写，因为这个原型不收集任何资料。">If the restaurant later collects names, emails or telephone numbers for reservations or enquiries, guests in Singapore should see a proper privacy notice. The Personal Data Protection Act applies when personal data is collected. That notice is not written yet, because this prototype does not collect anything.</p>
+<p data-zh="这一页不是法律政策。它只说明这个原型怎样运作。">This page is not a legal policy. It explains only how this prototype behaves.</p>
+<p><a data-zh="返回到店页" href="visit.html">Back to Visit</a></p>
+</div>
+</header>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div>
+<img alt="娘惹园 Little Nonya" class="footer-logo" height="315" src="images/brand/logo-green.png" width="281"/>
+<p class="motto" data-zh="传承文化 &middot; 创造精致工艺 &middot; 连接更美好的世界">Inherit culture &middot; Create exquisite craftsmanship &middot; Connect a more beautiful world</p>
+<p data-zh="Little Nonya &middot; 娘惹园 真正的娘惹手艺，新加坡之味">Little Nonya &middot; <span lang="zh-Hans">娘惹园</span><br/>True Nyonya Craft, A Taste of Singapore</p>
+</div>
+<div>
+<h2 data-zh="浏览">Explore</h2>
+<ul>
+<li><a data-zh="菜单" href="menu.html">Menu</a></li>
+<li><a data-zh="特选" href="specials.html">Specials</a></li>
+<li><a data-zh="我们的故事" href="story.html">Our Story</a></li>
+<li><a data-zh="体验" href="experiences.html">Experiences</a></li>
+<li><a data-zh="图集" href="gallery.html">Gallery</a></li>
+<li><a data-zh="到店" href="visit.html">Visit</a></li>
+<li><a data-zh="桌牌二维码" href="table-qr.html">Table QR</a></li>
+<li><a data-zh="反馈" href="feedback.html">Feedback</a></li>
+<li><a data-zh="隐私" href="privacy.html">Privacy</a></li>
+</ul>
+</div>
+<div>
+<h2 data-zh="到店">Visit</h2>
+<ul>
+<li data-zh="地址待确认">Address to be confirmed</li>
+<li data-zh="电话待确认">Telephone to be confirmed</li>
+<li data-zh="营业时间待确认">Hours to be confirmed</li>
+<li data-zh="社交账号待确认">Social profiles to be confirmed</li>
+</ul>
+</div>
+</div>
+<div class="wrap footer-base">
+<p data-zh="&copy; 2026 Little Nonya。供客户审看的原型。价格、地址、电话和营业时间尚未确认。">&copy; 2026 Little Nonya. Prototype for client review. Prices, address, telephone and hours are not yet confirmed.</p>
+<p><a data-zh="隐私说明" href="privacy.html">Privacy note</a></p>
+</div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

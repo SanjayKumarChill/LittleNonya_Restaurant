@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html data-lang="en" lang="en">
+<head>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("ln-ui-lang");
+    if (l === "zh") {
+      document.documentElement.lang = "zh-Hans";
+      document.documentElement.setAttribute("data-lang", "zh");
+    }
+  } catch (err) {}
+})();
+</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-zh="到店 · Little Nonya">Visit &middot; Little Nonya</title>
+<meta content="Visit Little Nonya. Address, telephone and opening hours are still to be confirmed. The enquiry form is a prototype and does not send." name="description"/>
+<meta content="#12352b" name="theme-color"/>
+<link href="favicon.ico" rel="icon"/>
+<link href="images/brand/apple-touch.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Noto+Serif+SC:wght@500;600&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+</head>
+<meta property="og:image" content="https://little-nonya.apps.grok.bot/__cursor/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cursor">
+<meta name="twitter:card" content="summary_large_image"><body>
+<a class="skip" data-zh="跳到正文" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="index.html">
+<img alt="" height="315" src="images/brand/monogram-gold.png" width="281"/>
+<span class="brand-name">
+<span class="brand-en">Little Nonya</span>
+<span class="brand-cn" lang="zh-Hans">娘惹园</span>
+</span>
+</a>
+<button aria-controls="site-nav" aria-expanded="false" class="nav-toggle" type="button">
+<span class="sr-only" data-zh="打开导航">Open navigation</span>
+<span aria-hidden="true" class="bars"></span>
+</button>
+<nav aria-label="Primary" data-zh-aria="主导航" class="site-nav" id="site-nav">
+<a data-zh="首页" href="index.html">Home</a>
+<a data-zh="菜单" href="menu.html">Menu</a>
+<a data-zh="特选" href="specials.html">Specials</a>
+<a data-zh="我们的故事" href="story.html">Our Story</a>
+<a data-zh="体验" href="experiences.html">Experiences</a>
+<a data-zh="图集" href="gallery.html">Gallery</a>
+<a data-zh="桌牌二维码" href="table-qr.html">Table QR</a>
+</nav>
+<div aria-label="Language" data-zh-aria="语言" class="lang-toggle" role="group">
+<button aria-pressed="true" data-lang-choice="en" type="button">EN</button>
+<button aria-pressed="false" data-lang-choice="zh" type="button">中文</button>
+</div>
+<a aria-current="page" class="btn btn-small header-cta" data-zh="到店 / 预订" href="visit.html">Visit / Reserve</a>
+</div>
+</header>
+<main id="main">
+<header class="page-hero">
+<div class="wrap">
+<p class="eyebrow" data-zh="到店">Visit</p>
+<h1 data-zh="地址待确认">Address to be confirmed</h1>
+<p class="lede" data-zh="品牌手册和菜单照片里没有街道地址、电话、邮箱或营业时间。这些行是故意留空的，没有猜测。">The brand manual and the menu photographs do not include a street address, a telephone number, an email address or opening hours. Those lines are left blank on purpose. They are not guessed.</p>
+</div>
+</header>
+<section class="section" style="padding-top:0.4rem">
+<div class="wrap visit-grid">
+<div class="panel">
+<span class="tag" data-zh="待确认">Placeholder</span>
+<h2 data-zh="怎么找到">Find the house</h2>
+<ul class="detail-list">
+<li>
+<span data-zh="地址">Address</span>
+<strong class="detail-value" data-zh="待确认">Address to be confirmed</strong>
+</li>
+<li>
+<span data-zh="电话">Telephone</span>
+<strong class="detail-value" data-zh="待确认">Telephone to be confirmed</strong>
+</li>
+<li>
+<span data-zh="邮箱">Email</span>
+<strong class="detail-value" data-zh="待确认">Email to be confirmed</strong>
+</li>
+<li>
+<span data-zh="WhatsApp">WhatsApp</span>
+<strong class="detail-value" data-zh="号码待确认">WhatsApp number to be confirmed</strong>
+</li>
+<li>
+<span data-zh="Instagram">Instagram</span>
+<strong class="detail-value" data-zh="待确认">Instagram to be confirmed</strong>
+</li>
+<li>
+<span data-zh="社交账号">Social profiles</span>
+<strong class="detail-value" data-zh="待确认">Social profiles to be confirmed</strong>
+</li>
+</ul>
+<div class="map-placeholder">
+<p data-zh="地址确认后再加地图。现在没有图钉，所以这一页不会指到错误的地方。">Map to be added when the address is confirmed.<br/>No pin is shown, so this page does not point at the wrong place.</p>
+</div>
+<h3 data-zh="营业时间" style="margin-top:1.4rem">Opening hours</h3>
+<p class="meta" data-zh="待确认。餐厅确认一周的时间之前，每一天都写着同一句。">Placeholder. Every day is marked the same until the restaurant confirms the week.</p>
+<table class="hours">
+<caption class="sr-only" data-zh="营业时间，全部待确认">Opening hours, all to be confirmed</caption>
+<tbody>
+<tr><th data-zh="周一" scope="row">Monday</th><td data-zh="待确认">To be confirmed</td></tr>
+<tr><th data-zh="周二" scope="row">Tuesday</th><td data-zh="待确认">To be confirmed</td></tr>
+<tr><th data-zh="周三" scope="row">Wednesday</th><td data-zh="待确认">To be confirmed</td></tr>
+<tr><th data-zh="周四" scope="row">Thursday</th><td data-zh="待确认">To be confirmed</td></tr>
+<tr><th data-zh="周五" scope="row">Friday</th><td data-zh="待确认">To be confirmed</td></tr>
+<tr><th data-zh="周六" scope="row">Saturday</th><td data-zh="待确认">To be confirmed</td></tr>
+<tr><th data-zh="周日" scope="row">Sunday</th><td data-zh="待确认">To be confirmed</td></tr>
+</tbody>
+</table>
+</div>
+<div class="visit-side">
+<div class="panel wa-panel" id="whatsapp">
+<span class="tag" data-zh="待确认">Placeholder</span>
+<h2 data-zh="蛋糕订单与团体预订的 WhatsApp">WhatsApp for cake orders and group bookings</h2>
+<p data-zh="没有提供 WhatsApp 号码。这个按钮不会打开对话，也不使用一个临时号码。">No WhatsApp number was provided. This button does not open a chat, and it does not use a stand-in number.</p>
+<button class="btn" data-wa="wa-note-visit" data-zh="WhatsApp 咨询" type="button">WhatsApp enquiry</button>
+<p class="form-note" data-zh="WhatsApp 号码待确认。没有打开任何页面。" hidden="" id="wa-note-visit">WhatsApp number to be confirmed. Nothing was opened.</p>
+</div>
+<div class="panel" id="enquiry">
+<p class="eyebrow" data-zh="仅为原型">Prototype only</p>
+<h2 data-zh="预订或咨询">Reservation or enquiry</h2>
+<p data-zh="用来展示客人会怎样写。它不会发邮件，也不会保存你输入的内容。">Use this to show how a guest would write. It does not email anyone, and it does not save what you type.</p>
+<form action="visit.html#enquiry" id="enquiry-form" method="post" onsubmit="return false;">
+<div class="form-row">
+<div>
+<label data-zh="姓名" for="name">Name</label>
+<input autocomplete="name" id="name" name="name" required="" type="text"/>
+</div>
+<div>
+<label data-zh="邮箱" for="email">Email</label>
+<input autocomplete="email" id="email" name="email" required="" type="email"/>
+</div>
+</div>
+<div class="form-row">
+<div>
+<label data-zh="电话（可选）" for="phone">Telephone, if you wish</label>
+<input autocomplete="tel" id="phone" name="phone" type="tel"/>
+</div>
+<div>
+<label data-zh="人数" for="party">Party size</label>
+<input data-zh-placeholder="例如 4" id="party" inputmode="numeric" name="party" placeholder="For example, 4" type="text"/>
+</div>
+</div>
+<div class="form-row">
+<div>
+<label data-zh="希望的日期" for="date">Preferred date</label>
+<input id="date" name="date" type="date"/>
+</div>
+<div>
+<label data-zh="事由" for="interest">Interest</label>
+<select id="interest" name="interest">
+<option data-zh="订位" value="reservation">Table reservation</option>
+<option data-zh="下午茶" value="afternoon-tea">Afternoon tea</option>
+<option data-zh="宴会与活动" value="catering">Catering and events</option>
+<option data-zh="娘惹体验" value="experience">Peranakan experience</option>
+<option data-zh="合作" value="partnership">Partnership</option>
+<option data-zh="一般咨询" value="general">General enquiry</option>
+</select>
+</div>
+</div>
+<label data-zh="留言" for="message">Message</label>
+<textarea data-zh-placeholder="场合、饮食备注，或想问的事。" id="message" name="message" placeholder="Occasion, dietary notes, or what you would like to ask." required=""></textarea>
+<p class="form-note" data-zh="这是原型表格。提交后只在本页留下一段摘要。不发送邮件，也不储存你的资料。">This form is a prototype. Submitting it keeps a summary on this page only. It does not send email and it does not store your details.</p>
+<button class="btn" data-zh="提交咨询" type="submit">Submit enquiry</button>
+</form>
+<div class="form-success" hidden="" id="enquiry-result" tabindex="-1"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div>
+<img alt="娘惹园 Little Nonya" class="footer-logo" height="315" src="images/brand/logo-green.png" width="281"/>
+<p class="motto" data-zh="传承文化 &middot; 创造精致工艺 &middot; 连接更美好的世界">Inherit culture &middot; Create exquisite craftsmanship &middot; Connect a more beautiful world</p>
+<p data-zh="Little Nonya &middot; 娘惹园 真正的娘惹手艺，新加坡之味">Little Nonya &middot; <span lang="zh-Hans">娘惹园</span><br/>True Nyonya Craft, A Taste of Singapore</p>
+</div>
+<div>
+<h2 data-zh="浏览">Explore</h2>
+<ul>
+<li><a data-zh="菜单" href="menu.html">Menu</a></li>
+<li><a data-zh="特选" href="specials.html">Specials</a></li>
+<li><a data-zh="我们的故事" href="story.html">Our Story</a></li>
+<li><a data-zh="体验" href="experiences.html">Experiences</a></li>
+<li><a data-zh="图集" href="gallery.html">Gallery</a></li>
+<li><a data-zh="到店" href="visit.html">Visit</a></li>
+<li><a data-zh="桌牌二维码" href="table-qr.html">Table QR</a></li>
+<li><a data-zh="反馈" href="feedback.html">Feedback</a></li>
+<li><a data-zh="隐私" href="privacy.html">Privacy</a></li>
+</ul>
+</div>
+<div>
+<h2 data-zh="到店">Visit</h2>
+<ul>
+<li data-zh="地址待确认">Address to be confirmed</li>
+<li data-zh="电话待确认">Telephone to be confirmed</li>
+<li data-zh="营业时间待确认">Hours to be confirmed</li>
+<li data-zh="社交账号待确认">Social profiles to be confirmed</li>
+</ul>
+</div>
+</div>
+<div class="wrap footer-base">
+<p data-zh="&copy; 2026 Little Nonya。供客户审看的原型。价格、地址、电话和营业时间尚未确认。">&copy; 2026 Little Nonya. Prototype for client review. Prices, address, telephone and hours are not yet confirmed.</p>
+<p><a data-zh="隐私说明" href="privacy.html">Privacy note</a></p>
+</div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>
