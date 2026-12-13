@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+
+<html data-lang="en" lang="en">
+<head>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("ln-ui-lang");
+    if (l === "zh") {
+      document.documentElement.lang = "zh-Hans";
+      document.documentElement.setAttribute("data-lang", "zh");
+    }
+  } catch (err) {}
+})();
+</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-zh="特选 · Little Nonya">Specials &middot; Little Nonya</title>
+<meta content="Two Little Nonya specials: Christmas, and the purple collection 紫韵南洋. Prices on request." name="description"/>
+<meta content="#12352b" name="theme-color"/>
+<link href="favicon.ico" rel="icon"/>
+<link href="images/brand/apple-touch.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Noto+Serif+SC:wght@500;600&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+</head>
+<meta property="og:image" content="https://little-nonya.apps.grok.bot/__cursor/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cursor">
+<meta name="twitter:card" content="summary_large_image"><body>
+<a class="skip" data-zh="跳到正文" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="index.html">
+<img alt="" height="186" src="images/brand/monogram-gold.png" width="186"/>
+<span class="brand-name">
+<span class="brand-en">Little Nonya</span>
+<span class="brand-cn" lang="zh-Hans">娘惹园</span>
+</span>
+</a>
+<button aria-controls="site-nav" aria-expanded="false" class="nav-toggle" type="button">
+<span class="sr-only" data-zh="打开导航">Open navigation</span>
+<span aria-hidden="true" class="bars"></span>
+</button>
+<nav aria-label="Primary" data-zh-aria="主导航" class="site-nav" id="site-nav">
+<a data-zh="首页" href="index.html">Home</a>
+<a data-zh="菜单" href="menu.html">Menu</a>
+<a aria-current="page" data-zh="特选" href="specials.html">Specials</a>
+<a data-zh="我们的故事" href="story.html">Our Story</a>
+<a data-zh="体验" href="experiences.html">Experiences</a>
+<a data-zh="图集" href="gallery.html">Gallery</a>
+<a data-zh="桌牌二维码" href="table-qr.html">Table QR</a>
+</nav>
+<div aria-label="Language" data-zh-aria="语言" class="lang-toggle" role="group">
+<button aria-pressed="true" data-lang-choice="en" type="button">EN</button>
+<button aria-pressed="false" data-lang-choice="zh" type="button">中文</button>
+</div>
+<a class="btn btn-small header-cta" data-zh="到店 / 预订" href="visit.html">Visit / Reserve</a>
+</div>
+</header>
+<main id="main">
+<header class="page-hero">
+<div class="wrap">
+<p class="eyebrow" data-zh="特选">Specials</p>
+<h1 data-zh="圣诞，与紫色系列">Christmas, and purple</h1>
+<p class="lede" data-zh="两个分开的系列。圣诞是时令海报。紫韵南洋是紫山药系列。两者互不混入。">Two separate collections. Christmas is the seasonal poster. <span lang="zh-Hans">紫韵南洋</span> is the ube collection. Neither is mixed into the other.</p>
+<p class="price-note" data-zh="价格面议。没有提供价格，所以不列数字。">Prices on request. No prices were supplied, so none are shown.</p>
+</div>
+</header>
+<section class="section" id="christmas" style="padding-top:0.4rem">
+<div class="wrap">
+<p class="eyebrow" data-zh="时令">Seasonal</p>
+<h2 data-zh="圣诞">Christmas</h2>
+<p data-zh="海报印着 CHRISTMAS 与 LITTLE NONYA，没有印菜名。画面是玻璃罩里的绿色树形海绵蛋糕，白色淋酱，一颗金星。">The poster prints CHRISTMAS and LITTLE NONYA. It does not print a dish name. The cake it shows is a green tree-shaped sponge under glass, with a white drizzle and a gold star.</p>
+<figure class="poster-frame">
+<img alt="Christmas poster showing a green tree-shaped cake under a glass dome" height="1600" src="images/specials/christmas-poster.jpg" width="900"/>
+</figure>
+</div>
+</section>
+<section class="section section-emerald" id="purple">
+<div class="wrap">
+<p class="eyebrow" data-zh="紫山药">Ube</p>
+<h2 lang="zh-Hans">紫韵南洋</h2>
+<p class="lede" data-zh="海报印着紫韵南洋、Ube Nyonya Flavor，以及紫山药芋泥 &middot; 娘惹风味。这些不在常规菜单里重复列出。">Ube Nyonya Flavor. The poster prints <span lang="zh-Hans">紫韵南洋</span>, Ube Nyonya Flavor, and <span lang="zh-Hans">紫山药芋泥 &middot; 娘惹风味</span>. These pieces are not repeated on the regular menu.</p>
+<figure class="poster-frame">
+<img alt="紫韵南洋 poster, Ube Nyonya Flavor" height="1600" src="images/specials/ube-poster.jpg" width="900"/>
+</figure>
+</div>
+</section>
+<section class="menu-block">
+<div class="wrap">
+<h2 data-zh="紫色系列里">In the purple collection</h2>
+<p class="meta" data-zh="吐司海报印着自己的名字。其余名字是对照片的描述。">The toast poster prints its own name. The other names describe the photographs.</p>
+<div class="menu-grid">
+<article class="menu-card" id="ube-toast">
+<button class="zoom dish-hit" data-alt="紫山药芋泥黄油吐司 / Ube Taro Butter Pandan Toast" data-dish="" data-full="images/specials/ube-toast-poster.jpg" type="button">
+<picture>
+<source srcset="images/specials/ube-toast-poster.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/specials/ube-toast-poster.jpg" width="1600"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">紫山药芋泥黄油吐司</p>
+<p class="name-en">Ube Taro Butter Pandan Toast</p>
+</div>
+<p class="dish-desc" data-zh="这张海报印着紫山药芋泥黄油吐司与 UBE TARO BUTTER PANDAN TOAST。香兰吐司，紫色馅与黄油。">Printed on this poster: 紫山药芋泥黄油吐司 and UBE TARO BUTTER PANDAN TOAST. Pandan toast with a purple filling and butter.</p>
+</div>
+</article>
+<article class="menu-card" id="ube-waffle">
+<button class="zoom dish-hit" data-alt="紫山药芋泥华夫 / Ube Taro Waffle" data-dish="" data-full="images/specials/ube-waffle.jpg" type="button">
+<picture>
+<source srcset="images/specials/ube-waffle.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/specials/ube-waffle.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">紫山药芋泥华夫</p>
+<p class="name-en">Ube Taro Waffle</p>
+</div>
+<p class="dish-desc" data-zh="系列中的一块紫色华夫。">A purple waffle from the collection.</p>
+</div>
+</article>
+<article class="menu-card" id="ube-roll">
+<button class="zoom dish-hit" data-alt="紫山药芋泥蛋糕卷 / Ube Taro Roll Cake" data-dish="" data-full="images/specials/ube-roll.jpg" type="button">
+<picture>
+<source srcset="images/specials/ube-roll.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/specials/ube-roll.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">紫山药芋泥蛋糕卷</p>
+<p class="name-en">Ube Taro Roll Cake</p>
+</div>
+<p class="dish-desc" data-zh="紫色蛋糕卷，馅是浅色的。">A purple roll cake with a pale filling.</p>
+</div>
+</article>
+<article class="menu-card" id="ube-kueh">
+<button class="zoom dish-hit" data-alt="紫山药千层糕 / Ube Layered Kueh" data-dish="" data-full="images/specials/ube-kueh.jpg" type="button">
+<picture>
+<source srcset="images/specials/ube-kueh.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/specials/ube-kueh.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">紫山药千层糕</p>
+<p class="name-en">Ube Layered Kueh</p>
+</div>
+<p class="dish-desc" data-zh="紫色与浅色相间的层糕。">Layered purple and pale kueh.</p>
+</div>
+</article>
+<article class="menu-card" id="vienna-ube">
+<button class="zoom dish-hit" data-alt="维也纳紫山药 / Vienna Ube" data-dish="" data-full="images/specials/vienna-ube.jpg" type="button">
+<picture>
+<source srcset="images/specials/vienna-ube.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/specials/vienna-ube.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">维也纳紫山药</p>
+<p class="name-en">Vienna Ube</p>
+</div>
+<p class="dish-desc" data-zh="杯子上印着 VIENNA UBE。紫色底、白色一层，以及撒了紫色粉的奶油。">The cup prints VIENNA UBE. A purple base, a white layer, and a purple-dusted cream.</p>
+</div>
+</article>
+<article class="menu-card" id="ube-drink">
+<button class="zoom dish-hit" data-alt="青紫双色冰饮 / Iced Green-and-Ube Drink" data-dish="" data-full="images/specials/ube-drink.jpg" type="button">
+<picture>
+<source srcset="images/specials/ube-drink.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/specials/ube-drink.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">青紫双色冰饮</p>
+<p class="name-en">Iced Green-and-Ube Drink</p>
+</div>
+<p class="dish-desc" data-zh="冰饮，绿色一层盖在紫色一层上。照片没有给绿色那层起名。">An iced drink with a green layer over a purple layer. The green layer is not named on the photograph.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div>
+<img alt="娘惹园 Little Nonya" class="footer-logo" height="315" src="images/brand/logo-green.png" width="281"/>
+<p class="motto" data-zh="传承文化 &middot; 创造精致工艺 &middot; 连接更美好的世界">Inherit culture &middot; Create exquisite craftsmanship &middot; Connect a more beautiful world</p>
+<p data-zh="Little Nonya &middot; 娘惹园 真正的娘惹手艺，新加坡之味">Little Nonya &middot; <span lang="zh-Hans">娘惹园</span><br/>True Nyonya Craft, A Taste of Singapore</p>
+</div>
+<div>
+<h2 data-zh="浏览">Explore</h2>
+<ul>
+<li><a data-zh="菜单" href="menu.html">Menu</a></li>
+<li><a data-zh="特选" href="specials.html">Specials</a></li>
+<li><a data-zh="我们的故事" href="story.html">Our Story</a></li>
+<li><a data-zh="体验" href="experiences.html">Experiences</a></li>
+<li><a data-zh="图集" href="gallery.html">Gallery</a></li>
+<li><a data-zh="到店" href="visit.html">Visit</a></li>
+<li><a data-zh="桌牌二维码" href="table-qr.html">Table QR</a></li>
+<li><a data-zh="反馈" href="feedback.html">Feedback</a></li>
+<li><a data-zh="隐私" href="privacy.html">Privacy</a></li>
+</ul>
+</div>
+<div>
+<h2 data-zh="到店">Visit</h2>
+<ul>
+<li data-zh="地址待确认">Address to be confirmed</li>
+<li data-zh="电话待确认">Telephone to be confirmed</li>
+<li data-zh="营业时间待确认">Hours to be confirmed</li>
+<li data-zh="社交账号待确认">Social profiles to be confirmed</li>
+</ul>
+</div>
+</div>
+<div class="wrap footer-base">
+<p data-zh="&copy; 2026 Little Nonya。供客户审看的原型。价格、地址、电话和营业时间尚未确认。">&copy; 2026 Little Nonya. Prototype for client review. Prices, address, telephone and hours are not yet confirmed.</p>
+<p><a data-zh="隐私说明" href="privacy.html">Privacy note</a></p>
+</div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

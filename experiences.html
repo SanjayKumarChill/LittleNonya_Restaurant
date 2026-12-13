@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+
+<html data-lang="en" lang="en">
+<head>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("ln-ui-lang");
+    if (l === "zh") {
+      document.documentElement.lang = "zh-Hans";
+      document.documentElement.setAttribute("data-lang", "zh");
+    }
+  } catch (err) {}
+})();
+</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-zh="体验 · Little Nonya">Experiences &middot; Little Nonya</title>
+<meta content="Little Nonya afternoon tea, event catering, and the Peranakan experience hall, as described in the brand manual." name="description"/>
+<meta content="#12352b" name="theme-color"/>
+<link href="favicon.ico" rel="icon"/>
+<link href="images/brand/apple-touch.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Noto+Serif+SC:wght@500;600&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+</head>
+<meta property="og:image" content="https://little-nonya.apps.grok.bot/__cursor/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cursor">
+<meta name="twitter:card" content="summary_large_image"><body>
+<a class="skip" data-zh="跳到正文" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="index.html">
+<img alt="" height="315" src="images/brand/monogram-gold.png" width="281"/>
+<span class="brand-name">
+<span class="brand-en">Little Nonya</span>
+<span class="brand-cn" lang="zh-Hans">娘惹园</span>
+</span>
+</a>
+<button aria-controls="site-nav" aria-expanded="false" class="nav-toggle" type="button">
+<span class="sr-only" data-zh="打开导航">Open navigation</span>
+<span aria-hidden="true" class="bars"></span>
+</button>
+<nav aria-label="Primary" data-zh-aria="主导航" class="site-nav" id="site-nav">
+<a data-zh="首页" href="index.html">Home</a>
+<a data-zh="菜单" href="menu.html">Menu</a>
+<a data-zh="特选" href="specials.html">Specials</a>
+<a data-zh="我们的故事" href="story.html">Our Story</a>
+<a aria-current="page" data-zh="体验" href="experiences.html">Experiences</a>
+<a data-zh="图集" href="gallery.html">Gallery</a>
+<a data-zh="桌牌二维码" href="table-qr.html">Table QR</a>
+</nav>
+<div aria-label="Language" data-zh-aria="语言" class="lang-toggle" role="group">
+<button aria-pressed="true" data-lang-choice="en" type="button">EN</button>
+<button aria-pressed="false" data-lang-choice="zh" type="button">中文</button>
+</div>
+<a class="btn btn-small header-cta" data-zh="到店 / 预订" href="visit.html">Visit / Reserve</a>
+</div>
+</header>
+<main id="main">
+<header class="page-hero">
+<div class="wrap prose">
+<p class="eyebrow" data-zh="体验">Experiences</p>
+<h1 data-zh="茶、聚会，与一间文化厅">Tea, gatherings, and a hall for culture</h1>
+<p class="lede" data-zh="品牌手册写了三种不只是一盘菜的见面方式：定制下午茶、活动外烩，以及娘惹体验馆。这里还不是预订。用咨询表告诉团队你的想法。它目前不会送出。">The brand manual describes three ways to meet Little Nonya beyond a single plate: customised afternoon tea, event catering, and a Peranakan experience hall. Nothing here is a booking. Use the enquiry form to tell the team what you have in mind. It does not send yet.</p>
+</div>
+</header>
+<section class="section" id="afternoon-tea" style="padding-top:1.2rem">
+<div class="wrap split">
+<picture>
+<source srcset="images/places/kueh-case.webp" type="image/webp"/>
+<img alt="Kueh in a glass case with peonies, a teapot and wooden moulds" height="527" src="images/places/kueh-case.jpg" width="660"/>
+</picture>
+<div>
+<p class="eyebrow" data-zh="核心服务">Core service</p>
+<h2 data-zh="下午茶">Afternoon tea</h2>
+<p data-zh="手册的核心服务是定制下午茶与活动外烩。它画出的茶是一套讲究的席：香兰华夫、彩色九层糕，以及娘惹席上的瓷器与花。">The manual&rsquo;s core services are customised afternoon tea and event catering. The tea it pictures is a high-end set: fragrant pandan waffles, colourful nine-layer kueh, and the porcelain and flowers of a Peranakan table.</p>
+<p data-zh="它被写成一段文化时间，而不只是一份菜单，也包括与合作品牌一起的场合。">It is presented as a cultural hour as much as a menu, including occasions made with a partner brand.</p>
+<a class="btn" data-zh="咨询下午茶" href="visit.html?interest=afternoon-tea">Enquire about tea</a>
+</div>
+</div>
+</section>
+<section class="section section-emerald" id="catering">
+<div class="wrap split">
+<div>
+<p class="eyebrow" data-zh="聚会">Gatherings</p>
+<h2 data-zh="宴会与活动">Catering and events</h2>
+<p data-zh="手册里的商务定制包括企业活动、宴会与文化交流。下面那一行是&ldquo;Your brand, our home.&rdquo;">Business customisation in the manual covers corporate events, banquets and cultural exchange. The line under it is &ldquo;Your brand, our home.&rdquo;</p>
+<p data-zh="人数更多时，手册称为企业服务：大型团体餐、试味，以及为场合准备的菜单。那一页的三个标记是讲究的茶席、品牌活动，以及文化体验。">For larger groups the manual offers what it calls an enterprise service: large group meals, taste testing, and a menu developed for the occasion. The three marks on that page are a high-end tea set, a premium brand event, and a cultural experience.</p>
+<a class="btn" data-zh="咨询宴会外烩" href="visit.html?interest=catering">Enquire about catering</a>
+</div>
+<picture>
+<source srcset="images/places/tile-counter.webp" type="image/webp"/>
+<img alt="Layered kueh displayed in a brass case against green tile" height="550" src="images/places/tile-counter.jpg" width="715"/>
+</picture>
+</div>
+</section>
+<section class="section" id="experience-hall">
+<div class="wrap split">
+<picture>
+<source srcset="images/places/elegant-front.webp" type="image/webp"/>
+<img alt="Green Little Nonya elegant-space counter and pastry case" height="667" src="images/places/elegant-front.jpg" width="742"/>
+</picture>
+<div>
+<p class="eyebrow" data-zh="亲手体验">Hands on</p>
+<h2 data-zh="娘惹体验馆">Peranakan experience hall</h2>
+<p data-zh="手册写了一间娘惹体验馆，客人用手做的活动认识这种文化。旁边是文化空间：展览、对娘惹生活的沉浸观看，以及与当地手艺人一起做的物件。">The manual describes a Peranakan experience hall where guests meet the culture through hands-on activities. Beside it, a cultural space is set out for exhibitions, an immersive look at Peranakan life, and handcrafted products made with local craftspeople.</p>
+<p data-zh="手册列出的物件包括托特包、瓷器、织物、首饰与美甲。它们被写成把家里的纹样带回去的方式，不是一份标了价格的商品目录。">Those pieces, as the manual lists them, include tote bags, porcelain, textiles, jewellery and nail art. They are presented as a way to take the pattern of the house home, not as a shop catalogue with prices.</p>
+<a class="btn" data-zh="咨询体验馆" href="visit.html?interest=experience">Enquire about the hall</a>
+</div>
+</div>
+</section>
+<section class="section" style="padding-top:0">
+<div class="wrap panel">
+<p class="eyebrow" data-zh="合作">Partnerships</p>
+<h2 data-zh="分享甜的梦">Share the sweet dream</h2>
+<p data-zh="手册以招募伙伴收束，那一行是&ldquo;Share the sweet dream, create a beautiful future.&rdquo;书里有一面机构标志墙。这个原型不重复那些名字或标志。若写信是为了合作、私人活动或文化协作，写在咨询里。联系方式确认之后，餐厅可以回复。">The manual closes on partner recruitment, with the line &ldquo;Share the sweet dream, create a beautiful future.&rdquo; A wall of organisation marks is shown in the book. This prototype does not repeat those names or logos. If a partnership, a private event or a cultural collaboration is the reason for writing, say so in the enquiry and the restaurant can answer once contact details are confirmed.</p>
+<a class="btn btn-ghost" data-zh="写下合作意向" href="visit.html?interest=partnership">Write about a partnership</a>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div>
+<img alt="娘惹园 Little Nonya" class="footer-logo" height="315" src="images/brand/logo-green.png" width="281"/>
+<p class="motto" data-zh="传承文化 &middot; 创造精致工艺 &middot; 连接更美好的世界">Inherit culture &middot; Create exquisite craftsmanship &middot; Connect a more beautiful world</p>
+<p data-zh="Little Nonya &middot; 娘惹园 真正的娘惹手艺，新加坡之味">Little Nonya &middot; <span lang="zh-Hans">娘惹园</span><br/>True Nyonya Craft, A Taste of Singapore</p>
+</div>
+<div>
+<h2 data-zh="浏览">Explore</h2>
+<ul>
+<li><a data-zh="菜单" href="menu.html">Menu</a></li>
+<li><a data-zh="特选" href="specials.html">Specials</a></li>
+<li><a data-zh="我们的故事" href="story.html">Our Story</a></li>
+<li><a data-zh="体验" href="experiences.html">Experiences</a></li>
+<li><a data-zh="图集" href="gallery.html">Gallery</a></li>
+<li><a data-zh="到店" href="visit.html">Visit</a></li>
+<li><a data-zh="桌牌二维码" href="table-qr.html">Table QR</a></li>
+<li><a data-zh="反馈" href="feedback.html">Feedback</a></li>
+<li><a data-zh="隐私" href="privacy.html">Privacy</a></li>
+</ul>
+</div>
+<div>
+<h2 data-zh="到店">Visit</h2>
+<ul>
+<li data-zh="地址待确认">Address to be confirmed</li>
+<li data-zh="电话待确认">Telephone to be confirmed</li>
+<li data-zh="营业时间待确认">Hours to be confirmed</li>
+<li data-zh="社交账号待确认">Social profiles to be confirmed</li>
+</ul>
+</div>
+</div>
+<div class="wrap footer-base">
+<p data-zh="&copy; 2026 Little Nonya。供客户审看的原型。价格、地址、电话和营业时间尚未确认。">&copy; 2026 Little Nonya. Prototype for client review. Prices, address, telephone and hours are not yet confirmed.</p>
+<p><a data-zh="隐私说明" href="privacy.html">Privacy note</a></p>
+</div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

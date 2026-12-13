@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+
+<html data-lang="en" lang="en">
+<head>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("ln-ui-lang");
+    if (l === "zh") {
+      document.documentElement.lang = "zh-Hans";
+      document.documentElement.setAttribute("data-lang", "zh");
+    }
+  } catch (err) {}
+})();
+</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-zh="菜单 · Little Nonya">Menu &middot; Little Nonya</title>
+<meta content="The Little Nonya menu: Nyonya mains, kueh and snacks, and desserts. Dish names follow the kitchen&rsquo;s photo files. Prices on request." name="description"/>
+<meta content="#12352b" name="theme-color"/>
+<link href="favicon.ico" rel="icon"/>
+<link href="images/brand/apple-touch.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Noto+Serif+SC:wght@500;600&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+</head>
+<meta property="og:image" content="https://little-nonya.apps.grok.bot/__cursor/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cursor">
+<meta name="twitter:card" content="summary_large_image"><body>
+<a class="skip" data-zh="跳到正文" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="index.html">
+<img alt="" height="315" src="images/brand/monogram-gold.png" width="281"/>
+<span class="brand-name">
+<span class="brand-en">Little Nonya</span>
+<span class="brand-cn" lang="zh-Hans">娘惹园</span>
+</span>
+</a>
+<button aria-controls="site-nav" aria-expanded="false" class="nav-toggle" type="button">
+<span class="sr-only" data-zh="打开导航">Open navigation</span>
+<span aria-hidden="true" class="bars"></span>
+</button>
+<nav aria-label="Primary" data-zh-aria="主导航" class="site-nav" id="site-nav">
+<a data-zh="首页" href="index.html">Home</a>
+<a aria-current="page" data-zh="菜单" href="menu.html">Menu</a>
+<a data-zh="特选" href="specials.html">Specials</a>
+<a data-zh="我们的故事" href="story.html">Our Story</a>
+<a data-zh="体验" href="experiences.html">Experiences</a>
+<a data-zh="图集" href="gallery.html">Gallery</a>
+<a data-zh="桌牌二维码" href="table-qr.html">Table QR</a>
+</nav>
+<div aria-label="Language" data-zh-aria="语言" class="lang-toggle" role="group">
+<button aria-pressed="true" data-lang-choice="en" type="button">EN</button>
+<button aria-pressed="false" data-lang-choice="zh" type="button">中文</button>
+</div>
+<a class="btn btn-small header-cta" data-zh="到店 / 预订" href="visit.html">Visit / Reserve</a>
+</div>
+</header>
+<main id="main">
+<header class="page-hero">
+<div class="wrap">
+<p class="eyebrow" data-zh="菜单">The menu</p>
+<h1 data-zh="菜单">The menu</h1>
+<p class="lede" data-zh="下面每道菜都用厨房照片上的名字。一份文件若有不止一个名字，全部保留。中文与英文都留在卡片上。">Every dish below uses the name on the kitchen&rsquo;s photograph. Where a file lists more than one name, all of them are shown. English and Chinese both stay on the card.</p>
+<p class="price-note" data-zh="价格面议。这个原型没有收到价格，所以不列数字。">Prices on request. No prices were supplied for this prototype, so none are shown.</p>
+<p class="meta" data-zh-html="<a href='table-qr.html'>桌牌</a> · 同一份菜，也可看<a href='table-menu.html'>手机菜单</a>。"><a href="table-qr.html">Table QR card</a> &middot; the same dishes on a <a href="table-menu.html">phone menu</a>.</p>
+<div aria-label="Filter the menu" data-zh-aria="筛选菜单" class="filters">
+<button aria-pressed="true" data-filter="all" data-zh="全部" type="button">All</button>
+<button aria-pressed="false" data-filter="mains" data-zh="娘惹主菜" type="button">Nyonya mains</button>
+<button aria-pressed="false" data-filter="seafood" data-zh="海鲜" type="button">Seafood</button>
+<button aria-pressed="false" data-filter="kueh" data-zh="糕点与小食" type="button">Kueh and snacks</button>
+<button aria-pressed="false" data-filter="bakery" data-zh="烘焙" type="button">Bakery</button>
+<button aria-pressed="false" data-filter="waffles" data-zh="华夫" type="button">Waffles</button>
+<button aria-pressed="false" data-filter="plates" data-zh="餐盘" type="button">Plates</button>
+<button aria-pressed="false" data-filter="desserts" data-zh="甜品" type="button">Desserts</button>
+<button aria-pressed="false" data-filter="drinks" data-zh="饮品" type="button">Drinks</button>
+</div>
+</div>
+</header>
+<section class="menu-block" data-group="mains" id="mains">
+<div class="wrap">
+<h2 data-zh="娘惹主菜">Nyonya mains</h2>
+<p class="meta" data-zh="照片菜单里的咸食。">Savoury dishes from the photographed menu.</p>
+<div class="menu-grid">
+<article class="menu-card" id="crab">
+<button class="zoom dish-hit" data-alt="Wet Butter Crab, Salted Egg Crab, or 奶油螃蟹 Nǎiy&oacute;u P&aacute;ngxi&egrave;" data-dish="" data-full="images/menu/crab.jpg" type="button">
+<picture>
+<source srcset="images/menu/crab.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/crab.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">奶油螃蟹</p>
+<p class="name-en">Wet Butter Crab, Salted Egg Crab, or Nǎiy&oacute;u P&aacute;ngxi&egrave;</p>
+</div>
+<p class="dish-desc" data-zh="厨房的文件把这些列为可替换的名字，所以全部保留。照片是一只浇着金色酱汁的熟蟹。">The kitchen&rsquo;s file lists these as alternative names, so all of them are shown. The photograph is a cooked crab in a golden sauce.</p>
+</div>
+</article>
+<article class="menu-card" id="assam-pedas-fish">
+<button class="zoom dish-hit" data-alt="亚参酸辣鱼 / Assam Pedas Fish" data-dish="" data-full="images/menu/assam-pedas-fish.jpg" type="button">
+<picture>
+<source srcset="images/menu/assam-pedas-fish.webp" type="image/webp"/>
+<img alt="" height="402" src="images/menu/assam-pedas-fish.jpg" width="516"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">亚参酸辣鱼</p>
+<p class="name-en">Assam Pedas Fish</p>
+</div>
+<p class="dish-desc" data-zh="亚参酸辣汁里的鱼。名字即酸与辣。照片里鱼在红色酱汁中。">Fish in an assam pedas gravy. The name is sour and spicy, and the photograph shows the fish in a red gravy.</p>
+</div>
+</article>
+<article class="menu-card" id="beef-rendang">
+<button class="zoom dish-hit" data-alt="仁当牛肉 / Beef Rendang" data-dish="" data-full="images/menu/beef-rendang.jpg" type="button">
+<picture>
+<source srcset="images/menu/beef-rendang.webp" type="image/webp"/>
+<img alt="" height="455" src="images/menu/beef-rendang.jpg" width="438"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">仁当牛肉</p>
+<p class="name-en">Beef Rendang</p>
+</div>
+<p class="dish-desc" data-zh="仁当牛肉。照片里牛肉在深色酱汁中。">Beef rendang. The photograph shows the beef in a dark gravy.</p>
+</div>
+</article>
+<article class="menu-card" id="okra-sambal">
+<button class="zoom dish-hit" data-alt="参巴羊角豆 / Blanched Lady's Fingers (Okra) with Sambal Belacan" data-dish="" data-full="images/menu/okra-sambal.jpg" type="button">
+<picture>
+<source srcset="images/menu/okra-sambal.webp" type="image/webp"/>
+<img alt="" height="432" src="images/menu/okra-sambal.jpg" width="668"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">参巴羊角豆</p>
+<p class="name-en">Blanched Lady&rsquo;s Fingers (Okra) with Sambal Belacan</p>
+</div>
+<p class="dish-desc" data-zh="名字即参巴虾膏羊角豆。照片里豆荚配着红色参巴。">Okra with sambal belacan, as the name says. The photograph shows the pods with a red sambal.</p>
+</div>
+</article>
+<article class="menu-card" id="nyonya-laksa">
+<button class="zoom dish-hit" data-alt="娘惹叻沙 / Nyonya Laksa" data-dish="" data-full="images/menu/nyonya-laksa.jpg" type="button">
+<picture>
+<source srcset="images/menu/nyonya-laksa.webp" type="image/webp"/>
+<img alt="" height="519" src="images/menu/nyonya-laksa.jpg" width="433"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">娘惹叻沙</p>
+<p class="name-en">Nyonya Laksa</p>
+</div>
+<p class="dish-desc" data-zh="娘惹叻沙。照片是橙色汤里的面。">Nyonya laksa. The photograph shows noodles in an orange broth.</p>
+</div>
+</article>
+<article class="menu-card" id="udang-nanas">
+<button class="zoom dish-hit" data-alt="黄梨虾 / Udang Masak Nanas" data-dish="" data-full="images/menu/udang-nanas.jpg" type="button">
+<picture>
+<source srcset="images/menu/udang-nanas.webp" type="image/webp"/>
+<img alt="" height="565" src="images/menu/udang-nanas.jpg" width="564"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">黄梨虾</p>
+<p class="name-en">Udang Masak Nanas</p>
+</div>
+<p class="dish-desc" data-zh="名字即黄梨虾。">Prawns with pineapple, as the name says.</p>
+</div>
+</article>
+<article class="menu-card" id="ayam-buah-keluak">
+<button class="zoom dish-hit" data-alt="黑果焖鸡 / Ayam Buah Keluak" data-dish="" data-full="images/menu/ayam-buah-keluak.jpg" type="button">
+<picture>
+<source srcset="images/menu/ayam-buah-keluak.webp" type="image/webp"/>
+<img alt="" height="306" src="images/menu/ayam-buah-keluak.jpg" width="456"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">黑果焖鸡</p>
+<p class="name-en">Ayam Buah Keluak</p>
+</div>
+<p class="dish-desc" data-zh="名字即黑果焖鸡。照片是深色酱汁里的焖煮。">Chicken braised with buah keluak, as the name says. The photograph shows the braise in a dark gravy.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="menu-block" data-group="kueh" id="kueh">
+<div class="wrap">
+<h2 data-zh="糕点与小食">Kueh and snacks</h2>
+<p class="meta" data-zh="蒸、烤与叶裹的糕点，包括一款咸挞。">Steamed, grilled and wrapped kueh, including one savoury tart.</p>
+<div class="menu-grid">
+<article class="menu-card" id="kueh-cara-berlauk">
+<button class="zoom dish-hit" data-alt="咸味椰香蛋挞 / Kueh Cara Berlauk" data-dish="" data-full="images/menu/kueh-cara-berlauk.jpg" type="button">
+<picture>
+<source srcset="images/menu/kueh-cara-berlauk.webp" type="image/webp"/>
+<img alt="" height="770" src="images/menu/kueh-cara-berlauk.jpg" width="522"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">咸味椰香蛋挞</p>
+<p class="name-en">Kueh Cara Berlauk</p>
+</div>
+<p class="dish-desc" data-zh="中文名即咸味椰香蛋挞。照片有数个挞，其中一个被切开。">A savoury coconut tart, as the Chinese name says. The photograph shows several tarts, one of them opened.</p>
+</div>
+</article>
+<article class="menu-card" id="assorted-kueh">
+<button class="zoom dish-hit" data-alt="娘惹糕点拼盘 / Assorted Nyonya Kueh" data-dish="" data-full="images/menu/assorted-kueh.jpg" type="button">
+<picture>
+<source srcset="images/menu/assorted-kueh.webp" type="image/webp"/>
+<img alt="" height="1081" src="images/menu/assorted-kueh.jpg" width="1440"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">娘惹糕点拼盘</p>
+<p class="name-en">Assorted Nyonya Kueh</p>
+</div>
+<p class="dish-desc" data-zh="娘惹糕点拼盘。照片是一盒多色层糕。">An assortment of Nyonya kueh. The photograph shows a box of layered pieces in several colours.</p>
+</div>
+</article>
+<article class="menu-card" id="lepat-pisang">
+<button class="zoom dish-hit" data-alt="椰丝香蕉糕 (香蕉包) / Lepat Pisang" data-dish="" data-full="images/menu/lepat-pisang.jpg" type="button">
+<picture>
+<source srcset="images/menu/lepat-pisang.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/lepat-pisang.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">椰丝香蕉糕（香蕉包）</p>
+<p class="name-en">Lepat Pisang</p>
+</div>
+<p class="dish-desc" data-zh="香蕉糕，文件里也写作香蕉包。照片是叶裹的糕。">Banana kueh, also listed as 香蕉包. The photograph shows the pieces wrapped in leaf.</p>
+</div>
+</article>
+<article class="menu-card" id="kueh-kosui">
+<button class="zoom dish-hit" data-alt="椰糖木薯糕 (黑糖木薯糕) / Kueh Kosui" data-dish="" data-full="images/menu/kueh-kosui.jpg" type="button">
+<picture>
+<source srcset="images/menu/kueh-kosui.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/kueh-kosui.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">椰糖木薯糕（黑糖木薯糕）</p>
+<p class="name-en">Kueh Kosui</p>
+</div>
+<p class="dish-desc" data-zh="中文名即椰糖木薯糕。文件里也写作黑糖木薯糕。">Cassava cake with coconut sugar, as the Chinese name says. Also listed as 黑糖木薯糕.</p>
+</div>
+</article>
+<article class="menu-card" id="pulut-panggang">
+<button class="zoom dish-hit" data-alt="烤虾米糯米卷 (乌达糯米卷) / Pulut Panggang / Rempah Udang" data-dish="" data-full="images/menu/pulut-panggang.jpg" type="button">
+<picture>
+<source srcset="images/menu/pulut-panggang.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/pulut-panggang.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">烤虾米糯米卷（乌达糯米卷）</p>
+<p class="name-en">Pulut Panggang / Rempah Udang</p>
+</div>
+<p class="dish-desc" data-zh="烤糯米卷，文件里也写作乌达糯米卷。照片是叶裹的卷。">A grilled glutinous-rice roll, also listed as 乌达糯米卷. The photograph shows the roll in leaf.</p>
+</div>
+</article>
+<article class="menu-card" id="soon-kueh">
+<button class="zoom dish-hit" data-alt="笋粿 (Sǔnguǒ) / Steamed Soon Kueh" data-dish="" data-full="images/menu/soon-kueh.jpg" type="button">
+<picture>
+<source srcset="images/menu/soon-kueh.webp" type="image/webp"/>
+<img alt="" height="572" src="images/menu/soon-kueh.jpg" width="495"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">笋粿（Sǔnguǒ）</p>
+<p class="name-en">Steamed Soon Kueh</p>
+</div>
+<p class="dish-desc" data-zh="笋粿。照片是半透明的粿，上面有金色碎末。">Steamed soon kueh. The photograph shows translucent dumplings with golden fried bits on top.</p>
+</div>
+</article>
+<article class="menu-card" id="yam-cake">
+<button class="zoom dish-hit" data-alt="芋头糕 / Steamed Yam Cake" data-dish="" data-full="images/menu/yam-cake.jpg" type="button">
+<picture>
+<source srcset="images/menu/yam-cake.webp" type="image/webp"/>
+<img alt="" height="377" src="images/menu/yam-cake.jpg" width="387"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">芋头糕</p>
+<p class="name-en">Steamed Yam Cake</p>
+</div>
+<p class="dish-desc" data-zh="厨房文件上的名字是芋头糕。照片是两片粉色。">Steamed yam cake, the name on the kitchen&rsquo;s file. The photograph shows two pink slices.</p>
+</div>
+</article>
+<article class="menu-card" id="kueh-ubi-kayu">
+<button class="zoom dish-hit" data-alt="薯仔糕 (三色薯仔糕) / Kueh Ubi Kayu" data-dish="" data-full="images/menu/kueh-ubi-kayu.jpg" type="button">
+<picture>
+<source srcset="images/menu/kueh-ubi-kayu.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/kueh-ubi-kayu.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">薯仔糕（三色薯仔糕）</p>
+<p class="name-en">Kueh Ubi Kayu</p>
+</div>
+<p class="dish-desc" data-zh="木薯糕，文件里也写作三色薯仔糕。照片是三色切片。">Cassava cake, also listed as 三色薯仔糕. The photograph shows slices in three colours.</p>
+</div>
+</article>
+<article class="menu-card" id="kueh-dadar">
+<button class="zoom dish-hit" data-alt="香兰椰丝卷 (香兰煎饼) / Kueh Dadar / Kuih Ketayap" data-dish="" data-full="images/menu/kueh-dadar.jpg" type="button">
+<picture>
+<source srcset="images/menu/kueh-dadar.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/kueh-dadar.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">香兰椰丝卷（香兰煎饼）</p>
+<p class="name-en">Kueh Dadar / Kuih Ketayap</p>
+</div>
+<p class="dish-desc" data-zh="香兰椰丝卷，文件里也写作香兰煎饼。">Pandan coconut rolls, also listed as 香兰煎饼.</p>
+</div>
+</article>
+<article class="menu-card" id="kuih-cara-manis">
+<button class="zoom dish-hit" data-alt="香兰椰糖糕 (班兰椰糖爆浆糕) / Kuih Cara Manis" data-dish="" data-full="images/menu/kuih-cara-manis.jpg" type="button">
+<picture>
+<source srcset="images/menu/kuih-cara-manis.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/kuih-cara-manis.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">香兰椰糖糕（班兰椰糖爆浆糕）</p>
+<p class="name-en">Kuih Cara Manis</p>
+</div>
+<p class="dish-desc" data-zh="中文名即香兰椰糖糕。文件里也写作班兰椰糖爆浆糕。">Pandan and palm-sugar kueh, as the Chinese name says. Also listed as 班兰椰糖爆浆糕.</p>
+</div>
+</article>
+<article class="menu-card" id="rainbow-kueh">
+<button class="zoom dish-hit" data-alt="彩虹千层糕 / Rainbow Kueh Lapis" data-dish="" data-full="images/menu/rainbow-kueh.jpg" type="button">
+<picture>
+<source srcset="images/menu/rainbow-kueh.webp" type="image/webp"/>
+<img alt="" height="451" src="images/menu/rainbow-kueh.jpg" width="713"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">彩虹千层糕</p>
+<p class="name-en">Rainbow Kueh Lapis</p>
+</div>
+<p class="dish-desc" data-zh="一道彩虹层糕。与娘惹糕点拼盘不是同一道。">A rainbow layered kueh. It is separate from the assorted Nyonya kueh platter.</p>
+</div>
+</article>
+<article class="menu-card" id="pineapple-tart">
+<button class="zoom dish-hit" data-alt="娘惹黄梨挞 / Nyonya Pineapple Tart" data-dish="" data-full="images/menu/pineapple-tart.jpg" type="button">
+<picture>
+<source srcset="images/menu/pineapple-tart.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/pineapple-tart.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">娘惹黄梨挞</p>
+<p class="name-en">Nyonya Pineapple Tart</p>
+</div>
+<p class="dish-desc" data-zh="切开的黄梨挞。">A pineapple tart, cut open.</p>
+</div>
+</article>
+<article class="menu-card" id="ginkgo">
+<button class="zoom dish-hit" data-alt="烤白果 / Roasted Ginkgo Nuts" data-dish="" data-full="images/menu/ginkgo.jpg" type="button">
+<picture>
+<source srcset="images/menu/ginkgo.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/ginkgo.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">烤白果</p>
+<p class="name-en">Roasted Ginkgo Nuts</p>
+</div>
+<p class="dish-desc" data-zh="一碗烤白果。">A bowl of roasted ginkgo nuts.</p>
+</div>
+</article>
+<article class="menu-card" id="peanuts">
+<button class="zoom dish-hit" data-alt="咸花生 / Salted Peanuts" data-dish="" data-full="images/menu/peanuts.jpg" type="button">
+<picture>
+<source srcset="images/menu/peanuts.webp" type="image/webp"/>
+<img alt="" height="508" src="images/menu/peanuts.jpg" width="434"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">咸花生</p>
+<p class="name-en">Salted Peanuts</p>
+</div>
+<p class="dish-desc" data-zh="一碗花生。">A bowl of peanuts.</p>
+</div>
+</article>
+<article class="menu-card" id="dried-squid">
+<button class="zoom dish-hit" data-alt="香辣鱿鱼 / Spicy Dried Squid" data-dish="" data-full="images/menu/dried-squid.jpg" type="button">
+<picture>
+<source srcset="images/menu/dried-squid.webp" type="image/webp"/>
+<img alt="" height="753" src="images/menu/dried-squid.jpg" width="1050"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">香辣鱿鱼</p>
+<p class="name-en">Spicy Dried Squid</p>
+</div>
+<p class="dish-desc" data-zh="一碗鱿鱼干。">A bowl of dried squid.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="menu-block" data-group="desserts" id="desserts">
+<div class="wrap">
+<h2 data-zh="甜品">Desserts</h2>
+<p class="meta" data-zh="煎蕊、巧克力花生酱华夫，以及一份软雪糕。">Chendol, the chocolate and peanut butter waffle, and a soft-serve cone.</p>
+<div class="menu-grid">
+<article class="menu-card" id="chocolate-peanut-waffle">
+<button class="zoom dish-hit" data-alt="巧克力花生酱华夫饼 (黑白双酱华夫饼) / Chocolate &amp; Peanut Butter Waffle" data-dish="" data-full="images/menu/chocolate-peanut-waffle.jpg" type="button">
+<picture>
+<source srcset="images/menu/chocolate-peanut-waffle.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/chocolate-peanut-waffle.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">巧克力花生酱华夫饼（黑白双酱华夫饼）</p>
+<p class="name-en">Chocolate &amp; Peanut Butter Waffle</p>
+</div>
+<p class="dish-desc" data-zh="名字即巧克力花生酱华夫，文件里也写作黑白双酱华夫饼。照片有深色酱与浅褐色酱。">A waffle with chocolate and peanut butter, as the name says. Also listed as 黑白双酱华夫饼. The photograph shows a dark sauce and a pale tan sauce.</p>
+</div>
+</article>
+<article class="menu-card" id="chendol">
+<button class="zoom dish-hit" data-alt="煎蕊 (Ji&amacr;nruǐ) / Chendol" data-dish="" data-full="images/menu/chendol.jpg" type="button">
+<picture>
+<source srcset="images/menu/chendol.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/chendol.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">煎蕊（Ji&amacr;nruǐ）</p>
+<p class="name-en">Chendol</p>
+</div>
+<p class="dish-desc" data-zh="煎蕊。照片里碗中有绿色条、深红豆、白色酱与深色糖浆。">Chendol. The photograph shows green jelly strands, dark red beans, a white sauce and a dark syrup in a bowl.</p>
+</div>
+</article>
+<article class="menu-card" id="pandan-soft-serve">
+<button class="zoom dish-hit" data-alt="香兰肉松软雪糕 / Pandan Soft Serve with Pork Floss" data-dish="" data-full="images/menu/pandan-soft-serve.jpg" type="button">
+<picture>
+<source srcset="images/menu/pandan-soft-serve.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/pandan-soft-serve.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">香兰肉松软雪糕</p>
+<p class="name-en">Pandan Soft Serve with Pork Floss</p>
+</div>
+<p class="dish-desc" data-zh="肉松软雪糕甜筒。颜色像香兰。">A soft-serve cone with pork floss. The colour suggests pandan.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="menu-block" data-group="seafood" id="seafood">
+<div class="wrap">
+<h2 data-zh="海鲜">Seafood</h2>
+<p class="meta" data-zh="较新照片里的烤、蒸与切片海鲜。">Grilled, steamed and sliced seafood from the newer photographs.</p>
+<div class="menu-grid">
+<article class="menu-card" id="flower-crabs">
+<button class="zoom dish-hit" data-alt="清蒸花蟹 / Steamed Flower Crabs" data-dish="" data-full="images/menu/flower-crabs.jpg" type="button">
+<picture>
+<source srcset="images/menu/flower-crabs.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/flower-crabs.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">清蒸花蟹</p>
+<p class="name-en">Steamed Flower Crabs</p>
+</div>
+<p class="dish-desc" data-zh="清蒸的蟹，与菜单上已有的奶油蟹不是同一道。">Steamed crabs, separate from the butter crab already on the menu.</p>
+</div>
+</article>
+<article class="menu-card" id="giant-prawns">
+<button class="zoom dish-hit" data-alt="炭烤大虾 / Grilled Giant Prawns" data-dish="" data-full="images/menu/giant-prawns.jpg" type="button">
+<picture>
+<source srcset="images/menu/giant-prawns.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/giant-prawns.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">炭烤大虾</p>
+<p class="name-en">Grilled Giant Prawns</p>
+</div>
+<p class="dish-desc" data-zh="两只剖开烤过的大虾，配青柠。">Two large prawns, split and grilled, with a lime.</p>
+</div>
+</article>
+<article class="menu-card" id="fish-fillet">
+<button class="zoom dish-hit" data-alt="香烤鱼排 / Grilled Fish Fillet" data-dish="" data-full="images/menu/fish-fillet.jpg" type="button">
+<picture>
+<source srcset="images/menu/fish-fillet.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/fish-fillet.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">香烤鱼排</p>
+<p class="name-en">Grilled Fish Fillet</p>
+</div>
+<p class="dish-desc" data-zh="一块烤鱼排。没有标明鱼种。">A grilled fish fillet. The species is not marked.</p>
+</div>
+</article>
+<article class="menu-card" id="fish-skewers">
+<button class="zoom dish-hit" data-alt="烤鱼串 / Grilled Fish Skewers" data-dish="" data-full="images/menu/fish-skewers.jpg" type="button">
+<picture>
+<source srcset="images/menu/fish-skewers.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/fish-skewers.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">烤鱼串</p>
+<p class="name-en">Grilled Fish Skewers</p>
+</div>
+<p class="dish-desc" data-zh="两尾穿在签上的小鱼，配青柠。没有标明鱼种。">Two small whole fish on skewers, with a lime. The species is not marked.</p>
+</div>
+</article>
+<article class="menu-card" id="grilled-squid">
+<button class="zoom dish-hit" data-alt="烤鱿鱼 / Grilled Squid" data-dish="" data-full="images/menu/grilled-squid.jpg" type="button">
+<picture>
+<source srcset="images/menu/grilled-squid.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/grilled-squid.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">烤鱿鱼</p>
+<p class="name-en">Grilled Squid</p>
+</div>
+<p class="dish-desc" data-zh="烤鱿鱼。">Grilled squid.</p>
+</div>
+</article>
+<article class="menu-card" id="sashimi">
+<button class="zoom dish-hit" data-alt="刺身拼盘 / Sashimi Platter" data-dish="" data-full="images/menu/sashimi.jpg" type="button">
+<picture>
+<source srcset="images/menu/sashimi.webp" type="image/webp"/>
+<img alt="" height="1200" src="images/menu/sashimi.jpg" width="1600"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">刺身拼盘</p>
+<p class="name-en">Sashimi Platter</p>
+</div>
+<p class="dish-desc" data-zh="一盘生鱼片与虾。">A platter of sliced raw fish and prawn.</p>
+</div>
+</article>
+<article class="menu-card" id="peppered-salmon">
+<button class="zoom dish-hit" data-alt="黑椒三文鱼片 / Peppered Salmon Slices" data-dish="" data-full="images/menu/peppered-salmon.jpg" type="button">
+<picture>
+<source srcset="images/menu/peppered-salmon.webp" type="image/webp"/>
+<img alt="" height="597" src="images/menu/peppered-salmon.jpg" width="782"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">黑椒三文鱼片</p>
+<p class="name-en">Peppered Salmon Slices</p>
+</div>
+<p class="dish-desc" data-zh="撒了黑胡椒的三文鱼片。">Salmon slices with black pepper.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="menu-block" data-group="bakery" id="bakery">
+<div class="wrap">
+<h2 data-zh="烘焙">Bakery</h2>
+<p class="meta" data-zh="较新照片里的面包与蛋糕。这些名字是对照片的描述，并没有印在照片上。">Breads and cakes from the newer photographs. These names describe the picture; they are not printed on it.</p>
+<div class="menu-grid">
+<article class="menu-card" id="cheese-sourdough">
+<button class="zoom dish-hit" data-alt="芝士酸种面包 / Cheese Sourdough" data-dish="" data-full="images/menu/cheese-sourdough.jpg" type="button">
+<picture>
+<source srcset="images/menu/cheese-sourdough.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/cheese-sourdough.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">芝士酸种面包</p>
+<p class="name-en">Cheese Sourdough</p>
+</div>
+<p class="dish-desc" data-zh="酸种面包，面包心里有芝士。">A sourdough loaf with cheese in the crumb.</p>
+</div>
+</article>
+<article class="menu-card" id="sourdough-butter">
+<button class="zoom dish-hit" data-alt="酸种面包配黄油 / Sourdough with Butter" data-dish="" data-full="images/menu/sourdough-butter.jpg" type="button">
+<picture>
+<source srcset="images/menu/sourdough-butter.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/sourdough-butter.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">酸种面包配黄油</p>
+<p class="name-en">Sourdough with Butter</p>
+</div>
+<p class="dish-desc" data-zh="酸种面包片配黄油。面包心没有芝士旋纹，所以与芝士酸种分开列出。">Sourdough slices with butter. The crumb has no cheese swirl, so this is kept apart from the cheese loaf.</p>
+</div>
+</article>
+<article class="menu-card" id="pandan-cream-bread">
+<button class="zoom dish-hit" data-alt="香兰奶油面包 / Pandan Cream Bread" data-dish="" data-full="images/menu/pandan-cream-bread.jpg" type="button">
+<picture>
+<source srcset="images/menu/pandan-cream-bread.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/pandan-cream-bread.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">香兰奶油面包</p>
+<p class="name-en">Pandan Cream Bread</p>
+</div>
+<p class="dish-desc" data-zh="带浅色馅的绿色面包。">A green-tinted bread with a pale filling.</p>
+</div>
+</article>
+<article class="menu-card" id="pandan-chiffon">
+<button class="zoom dish-hit" data-alt="香兰戚风蛋糕 / Pandan Chiffon Cake" data-dish="" data-full="images/menu/pandan-chiffon.jpg" type="button">
+<picture>
+<source srcset="images/menu/pandan-chiffon.webp" type="image/webp"/>
+<img alt="" height="513" src="images/menu/pandan-chiffon.jpg" width="587"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">香兰戚风蛋糕</p>
+<p class="name-en">Pandan Chiffon Cake</p>
+</div>
+<p class="dish-desc" data-zh="一片绿色戚风。不是圣诞海报上的树形蛋糕。">A slice of green chiffon. It is not the tree-shaped cake on the Christmas poster.</p>
+</div>
+</article>
+<article class="menu-card" id="sausage-pretzel">
+<button class="zoom dish-hit" data-alt="香肠碱水包 / Sausage Pretzel" data-dish="" data-full="images/menu/sausage-pretzel.jpg" type="button">
+<picture>
+<source srcset="images/menu/sausage-pretzel.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/sausage-pretzel.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">香肠碱水包</p>
+<p class="name-en">Sausage Pretzel</p>
+</div>
+<p class="dish-desc" data-zh="夹香肠的碱水包。">A pretzel with sausage.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="menu-block" data-group="waffles" id="waffles">
+<div class="wrap">
+<h2 data-zh="华夫">Waffles</h2>
+<p class="meta" data-zh="香葱华夫使用柜台屏幕上印出的名字。其余华夫的名字是对照片的描述。">The scallion waffle uses the name printed on the counter screen. The other waffle names describe the photographs.</p>
+<div class="menu-grid">
+<article class="menu-card" id="scallion-waffle">
+<button class="zoom dish-hit" data-alt="香葱蛋白华夫 / Scallion Egg-White Waffle" data-dish="" data-full="images/menu/scallion-waffle.jpg" type="button">
+<picture>
+<source srcset="images/menu/scallion-waffle.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/scallion-waffle.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">香葱蛋白华夫</p>
+<p class="name-en">Scallion Egg-White Waffle</p>
+</div>
+<p class="dish-desc" data-zh="柜台屏幕印着香葱蛋白华夫。照片是一块有香葱和浅色馅的华夫。">The counter screen prints 香葱蛋白华夫. The photograph shows a waffle with scallion and a pale filling.</p>
+</div>
+</article>
+<article class="menu-card" id="original-waffle">
+<button class="zoom dish-hit" data-alt="原味脆华夫 / Original Crispy Waffle" data-dish="" data-full="images/menu/original-waffle.jpg" type="button">
+<picture>
+<source srcset="images/menu/original-waffle.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/original-waffle.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">原味脆华夫</p>
+<p class="name-en">Original Crispy Waffle</p>
+</div>
+<p class="dish-desc" data-zh="一块原味脆华夫。">A plain crisp waffle.</p>
+</div>
+</article>
+<article class="menu-card" id="pandan-waffle">
+<button class="zoom dish-hit" data-alt="香兰华夫 / Pandan Waffle" data-dish="" data-full="images/menu/pandan-waffle.jpg" type="button">
+<picture>
+<source srcset="images/menu/pandan-waffle.webp" type="image/webp"/>
+<img alt="" height="411" src="images/menu/pandan-waffle.jpg" width="676"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">香兰华夫</p>
+<p class="name-en">Pandan Waffle</p>
+</div>
+<p class="dish-desc" data-zh="一块绿色华夫。">A green waffle.</p>
+</div>
+</article>
+<article class="menu-card" id="pandan-waffle-berry">
+<button class="zoom dish-hit" data-alt="草莓奶油香兰华夫 / Pandan Waffle with Strawberries and Cream" data-dish="" data-full="images/menu/pandan-waffle-berry.jpg" type="button">
+<picture>
+<source srcset="images/menu/pandan-waffle-berry.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/pandan-waffle-berry.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">草莓奶油香兰华夫</p>
+<p class="name-en">Pandan Waffle with Strawberries and Cream</p>
+</div>
+<p class="dish-desc" data-zh="礼盒里的绿色华夫，配草莓与奶油。盒子上没有把它和圣诞海报连在一起。">A boxed green waffle with strawberries and cream. Nothing on the box ties it to the Christmas poster.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="menu-block" data-group="plates" id="plates">
+<div class="wrap">
+<h2 data-zh="餐盘">Plates</h2>
+<p class="meta" data-zh="较新照片里的咸味餐盘。名字只描述看得见的部分。">Savoury plates from the newer photographs. Names describe what is visible.</p>
+<div class="menu-grid">
+<article class="menu-card" id="wide-noodles">
+<button class="zoom dish-hit" data-alt="番茄奶油香肠宽面 / Wide Noodles in Tomato Cream Sauce with Sausage" data-dish="" data-full="images/menu/wide-noodles.jpg" type="button">
+<picture>
+<source srcset="images/menu/wide-noodles.webp" type="image/webp"/>
+<img alt="" height="943" src="images/menu/wide-noodles.jpg" width="1061"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">番茄奶油香肠宽面</p>
+<p class="name-en">Wide Noodles in Tomato Cream Sauce with Sausage</p>
+</div>
+<p class="dish-desc" data-zh="宽面在番茄奶油酱里，配香肠与丝状芝士。">Wide noodles in a tomato-cream sauce, with sausage and shredded cheese.</p>
+</div>
+</article>
+<article class="menu-card" id="cream-soup">
+<button class="zoom dish-hit" data-alt="奶油浓汤配酸种面包 / Cream Soup with Sourdough" data-dish="" data-full="images/menu/cream-soup.jpg" type="button">
+<picture>
+<source srcset="images/menu/cream-soup.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/cream-soup.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">奶油浓汤配酸种面包</p>
+<p class="name-en">Cream Soup with Sourdough</p>
+</div>
+<p class="dish-desc" data-zh="奶油浓汤配酸种面包。汤的主料从照片上看不清。">A cream soup served with sourdough. The soup&rsquo;s main ingredient is not clear.</p>
+</div>
+</article>
+<article class="menu-card" id="avocado-toast">
+<button class="zoom dish-hit" data-alt="牛油果芝士吐司 / Avocado Toast with Cheese and Herbs" data-dish="" data-full="images/menu/avocado-toast.jpg" type="button">
+<picture>
+<source srcset="images/menu/avocado-toast.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/avocado-toast.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">牛油果芝士吐司</p>
+<p class="name-en">Avocado Toast with Cheese and Herbs</p>
+</div>
+<p class="dish-desc" data-zh="吐司上的牛油果、芝士与香草。">Avocado on toast with cheese and herbs.</p>
+</div>
+</article>
+<article class="menu-card" id="potato-rosti">
+<button class="zoom dish-hit" data-alt="土豆饼配手撕肉与水波蛋 / Potato R&ouml;sti with Pulled Meat and Poached Egg" data-dish="" data-full="images/menu/potato-rosti.jpg" type="button">
+<picture>
+<source srcset="images/menu/potato-rosti.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/potato-rosti.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">土豆饼配手撕肉与水波蛋</p>
+<p class="name-en">Potato R&ouml;sti with Pulled Meat and Poached Egg</p>
+</div>
+<p class="dish-desc" data-zh="土豆饼配手撕肉与水波蛋。肉的种类没有标明。">A potato r&ouml;sti with pulled meat and a poached egg. The meat is not identified.</p>
+</div>
+</article>
+<article class="menu-card" id="scrambled-eggs">
+<button class="zoom dish-hit" data-alt="滑蛋 / Scrambled Eggs" data-dish="" data-full="images/menu/scrambled-eggs.jpg" type="button">
+<picture>
+<source srcset="images/menu/scrambled-eggs.webp" type="image/webp"/>
+<img alt="" height="632" src="images/menu/scrambled-eggs.jpg" width="315"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">滑蛋</p>
+<p class="name-en">Scrambled Eggs</p>
+</div>
+<p class="dish-desc" data-zh="一盘滑蛋。">A plate of scrambled eggs.</p>
+</div>
+</article>
+<article class="menu-card" id="fruit-granola">
+<button class="zoom dish-hit" data-alt="水果燕麦碗 / Fruit and Granola Bowl" data-dish="" data-full="images/menu/fruit-granola.jpg" type="button">
+<picture>
+<source srcset="images/menu/fruit-granola.webp" type="image/webp"/>
+<img alt="" height="632" src="images/menu/fruit-granola.jpg" width="491"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">水果燕麦碗</p>
+<p class="name-en">Fruit and Granola Bowl</p>
+</div>
+<p class="dish-desc" data-zh="水果与燕麦。">Fruit with granola.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="menu-block" data-group="drinks" id="drinks">
+<div class="wrap">
+<h2 data-zh="饮品">Drinks</h2>
+<p class="meta" data-zh="较新照片里的一杯冷饮。">One cold drink from the newer photographs.</p>
+<div class="menu-grid">
+<article class="menu-card" id="iced-tea-jelly">
+<button class="zoom dish-hit" data-alt="青冻冰茶 / Iced Tea with Green Jelly" data-dish="" data-full="images/menu/iced-tea-jelly.jpg" type="button">
+<picture>
+<source srcset="images/menu/iced-tea-jelly.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/menu/iced-tea-jelly.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">青冻冰茶</p>
+<p class="name-en">Iced Tea with Green Jelly</p>
+</div>
+<p class="dish-desc" data-zh="冰茶上盖着绿色冻。杯子印的是 Pandan Waffle，那是品牌标记，不是这杯饮品的名字。">Iced tea topped with green jelly. The cup prints Pandan Waffle, which is the brand mark, not the name of the drink.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+</main>
+<section class="section" id="whatsapp">
+<div class="wrap">
+<div class="panel wa-panel">
+<span class="tag" data-zh="待确认">Placeholder</span>
+<h2 data-zh="蛋糕订单与团体预订的 WhatsApp">WhatsApp for cake orders and group bookings</h2>
+<p data-zh="没有提供 WhatsApp 号码。这个按钮不会打开对话，也不使用一个临时号码。">No WhatsApp number was provided. This button does not open a chat, and it does not use a stand-in number.</p>
+<button class="btn" data-wa="wa-note" data-zh="WhatsApp 咨询" type="button">WhatsApp enquiry</button>
+<p class="form-note" data-zh="WhatsApp 号码待确认。没有打开任何页面。" hidden="" id="wa-note">WhatsApp number to be confirmed. Nothing was opened.</p>
+</div>
+</div>
+</section>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div>
+<img alt="娘惹园 Little Nonya" class="footer-logo" height="315" src="images/brand/logo-green.png" width="281"/>
+<p class="motto" data-zh="传承文化 &middot; 创造精致工艺 &middot; 连接更美好的世界">Inherit culture &middot; Create exquisite craftsmanship &middot; Connect a more beautiful world</p>
+<p data-zh="Little Nonya &middot; 娘惹园 真正的娘惹手艺，新加坡之味">Little Nonya &middot; <span lang="zh-Hans">娘惹园</span><br/>True Nyonya Craft, A Taste of Singapore</p>
+</div>
+<div>
+<h2 data-zh="浏览">Explore</h2>
+<ul>
+<li><a data-zh="菜单" href="menu.html">Menu</a></li>
+<li><a data-zh="特选" href="specials.html">Specials</a></li>
+<li><a data-zh="我们的故事" href="story.html">Our Story</a></li>
+<li><a data-zh="体验" href="experiences.html">Experiences</a></li>
+<li><a data-zh="图集" href="gallery.html">Gallery</a></li>
+<li><a data-zh="到店" href="visit.html">Visit</a></li>
+<li><a data-zh="桌牌二维码" href="table-qr.html">Table QR</a></li>
+<li><a data-zh="反馈" href="feedback.html">Feedback</a></li>
+<li><a data-zh="隐私" href="privacy.html">Privacy</a></li>
+</ul>
+</div>
+<div>
+<h2 data-zh="到店">Visit</h2>
+<ul>
+<li data-zh="地址待确认">Address to be confirmed</li>
+<li data-zh="电话待确认">Telephone to be confirmed</li>
+<li data-zh="营业时间待确认">Hours to be confirmed</li>
+<li data-zh="社交账号待确认">Social profiles to be confirmed</li>
+</ul>
+</div>
+</div>
+<div class="wrap footer-base">
+<p data-zh="&copy; 2026 Little Nonya。供客户审看的原型。价格、地址、电话和营业时间尚未确认。">&copy; 2026 Little Nonya. Prototype for client review. Prices, address, telephone and hours are not yet confirmed.</p>
+<p><a data-zh="隐私说明" href="privacy.html">Privacy note</a></p>
+</div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>

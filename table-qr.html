@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+
+<html data-lang="en" lang="en">
+<head>
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    var l = (q === "zh" || q === "en") ? q : localStorage.getItem("ln-ui-lang");
+    if (l === "zh") {
+      document.documentElement.lang = "zh-Hans";
+      document.documentElement.setAttribute("data-lang", "zh");
+    }
+  } catch (err) {}
+})();
+</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title data-zh="桌牌二维码 · Little Nonya">Table QR &middot; Little Nonya</title>
+<meta content="A Little Nonya table card. The QR code opens the phone menu. It does not take orders or payment." name="description"/>
+<meta content="#12352b" name="theme-color"/>
+<link href="favicon.ico" rel="icon"/>
+<link href="images/brand/apple-touch.png" rel="apple-touch-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Noto+Serif+SC:wght@500;600&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+</head>
+<meta property="og:image" content="https://little-nonya.apps.grok.bot/__cursor/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cursor">
+<meta name="twitter:card" content="summary_large_image"><body class="qr-page">
+<a class="skip" data-zh="跳到正文" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="index.html">
+<img alt="" height="315" src="images/brand/monogram-gold.png" width="281"/>
+<span class="brand-name">
+<span class="brand-en">Little Nonya</span>
+<span class="brand-cn" lang="zh-Hans">娘惹园</span>
+</span>
+</a>
+<button aria-controls="site-nav" aria-expanded="false" class="nav-toggle" type="button">
+<span class="sr-only" data-zh="打开导航">Open navigation</span>
+<span aria-hidden="true" class="bars"></span>
+</button>
+<nav aria-label="Primary" data-zh-aria="主导航" class="site-nav" id="site-nav">
+<a data-zh="首页" href="index.html">Home</a>
+<a data-zh="菜单" href="menu.html">Menu</a>
+<a data-zh="特选" href="specials.html">Specials</a>
+<a data-zh="我们的故事" href="story.html">Our Story</a>
+<a data-zh="体验" href="experiences.html">Experiences</a>
+<a data-zh="图集" href="gallery.html">Gallery</a>
+<a aria-current="page" data-zh="桌牌二维码" href="table-qr.html">Table QR</a>
+</nav>
+<div aria-label="Language" data-zh-aria="语言" class="lang-toggle" role="group">
+<button aria-pressed="true" data-lang-choice="en" type="button">EN</button>
+<button aria-pressed="false" data-lang-choice="zh" type="button">中文</button>
+</div>
+<a class="btn btn-small header-cta" data-zh="到店 / 预订" href="visit.html">Visit / Reserve</a>
+</div>
+</header>
+<main id="main">
+<header class="page-hero">
+<div class="wrap">
+<p class="eyebrow" data-zh="桌上">For the table</p>
+<h1 data-zh="两张桌牌，两个码">Two cards, two codes</h1>
+<p class="lede" data-zh="奶油色的卡打开菜单。绿色的卡打开一份简短反馈。它们是两个不同的码。都不下单，也不付款。">The cream card opens the menu. The green card opens a short feedback form. They are different codes. Neither takes an order or a payment.</p>
+</div>
+</header>
+<div class="tabletop">
+<div class="card-slot" id="menu-slot">
+<p class="card-slot-label" data-zh="菜单">Menu</p>
+<article aria-label="Menu table card" data-zh-aria="菜单桌牌" class="tent" id="table-card">
+<div class="tent-inner">
+<img alt="Little Nonya. Heritage. Elegance." class="tent-logo" height="336" src="images/brand/logo-cream.png" width="523"/>
+<div aria-hidden="true" class="tent-rule"></div>
+<div class="tent-qr">
+<img alt="QR code for the Little Nonya menu" height="360" src="images/qr/menu-qr.svg" width="360"/>
+</div>
+<p class="tent-scan" data-zh="扫码看菜单">Scan to view the menu</p>
+<p class="tent-cn" lang="zh-Hans">娘惹园</p>
+<p class="tent-slogan" data-zh="真正的娘惹手艺">True Nyonya Craft</p>
+</div>
+</article>
+</div>
+<div class="card-slot" id="feedback-slot">
+<p class="card-slot-label" data-zh="反馈">Feedback</p>
+<article aria-label="Feedback table card" data-zh-aria="反馈桌牌" class="tent tent-feedback" id="feedback-card">
+<div class="tent-inner">
+<p class="tent-mark">Little Nonya</p>
+<p class="tent-cn" lang="zh-Hans">娘惹园</p>
+<div class="tent-qr">
+<img alt="QR code for Little Nonya feedback" height="360" src="images/qr/feedback-qr.svg" width="360"/>
+</div>
+<p class="tent-scan" data-zh="扫码留下反馈">Scan to share feedback</p>
+<p class="tent-slogan" data-zh="给厨房的一句话">A note for the kitchen</p>
+</div>
+</article>
+</div>
+</div>
+<section class="qr-notes">
+<div class="wrap">
+<h2 data-zh="这两个码打开什么">What the codes open</h2>
+<div class="qr-pair">
+<div>
+<h3 data-zh="菜单卡">Menu card</h3>
+<p data-zh="这个码的内容是 table-menu.html。">This code encodes <strong class="qr-target" id="qr-target">table-menu.html</strong>.</p>
+<p data-zh="这是菜单页的路径，不是一个公开网址。手机扫描目前还打不开网站。">That is the menu page path, not a public web address. A phone scan cannot open the site from it yet.</p>
+<p><a data-zh="打开手机菜单" href="table-menu.html">Open the phone menu</a></p>
+<div class="qr-actions">
+<a class="btn" data-zh="下载桌牌" download="little-nonya-table-card.png" href="images/qr/table-card.png">Download card</a>
+<a class="btn btn-ghost" data-zh="下载二维码" download="little-nonya-menu-qr.png" href="images/qr/menu-qr.png">Download QR</a>
+<button class="btn btn-ghost" data-print="table-card" data-zh="打印桌牌" type="button">Print card</button>
+</div>
+</div>
+<div>
+<h3 data-zh="反馈卡">Feedback card</h3>
+<p data-zh="这个码的内容是 feedback.html。">This code encodes <strong class="qr-target" id="feedback-qr-target">feedback.html</strong>.</p>
+<p data-zh="它打开一份原型表格。表格不会送往任何地方。没有提供 Google 评价链接。">It opens a prototype form. The form does not send anywhere. No Google review link was provided.</p>
+<p><a data-zh="打开反馈表" href="feedback.html">Open the feedback form</a></p>
+<div class="qr-actions">
+<a class="btn" data-zh="下载桌牌" download="little-nonya-feedback-card.png" href="images/qr/feedback-card.png">Download card</a>
+<a class="btn btn-ghost" data-zh="下载二维码" download="little-nonya-feedback-qr.png" href="images/qr/feedback-qr.png">Download QR</a>
+<button class="btn btn-ghost" data-print="feedback-card" data-zh="打印桌牌" type="button">Print card</button>
+</div>
+</div>
+</div>
+<p data-zh="有了公开链接之后，用那个地址重新生成每个码。命令会原样写入你打出的地址。之后重新打开这一页。若不给地址，两个码会按各自的文本文件重新生成。">When a public link exists, rebuild each code with that address. The command encodes the address exactly as typed. Reload this page afterwards. With no address, both codes are rebuilt from their text files.</p>
+<pre class="qr-command">python3 scripts/make-qr.py menu https://your-public-site.example/table-menu.html
+python3 scripts/make-qr.py feedback https://your-public-site.example/feedback.html</pre>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div>
+<img alt="娘惹园 Little Nonya" class="footer-logo" height="315" src="images/brand/logo-green.png" width="281"/>
+<p class="motto" data-zh="传承文化 &middot; 创造精致工艺 &middot; 连接更美好的世界">Inherit culture &middot; Create exquisite craftsmanship &middot; Connect a more beautiful world</p>
+<p data-zh="Little Nonya &middot; 娘惹园 真正的娘惹手艺，新加坡之味">Little Nonya &middot; <span lang="zh-Hans">娘惹园</span><br/>True Nyonya Craft, A Taste of Singapore</p>
+</div>
+<div>
+<h2 data-zh="浏览">Explore</h2>
+<ul>
+<li><a data-zh="菜单" href="menu.html">Menu</a></li>
+<li><a data-zh="特选" href="specials.html">Specials</a></li>
+<li><a data-zh="我们的故事" href="story.html">Our Story</a></li>
+<li><a data-zh="体验" href="experiences.html">Experiences</a></li>
+<li><a data-zh="图集" href="gallery.html">Gallery</a></li>
+<li><a data-zh="到店" href="visit.html">Visit</a></li>
+<li><a data-zh="桌牌二维码" href="table-qr.html">Table QR</a></li>
+<li><a data-zh="反馈" href="feedback.html">Feedback</a></li>
+<li><a data-zh="隐私" href="privacy.html">Privacy</a></li>
+</ul>
+</div>
+<div>
+<h2 data-zh="到店">Visit</h2>
+<ul>
+<li data-zh="地址待确认">Address to be confirmed</li>
+<li data-zh="电话待确认">Telephone to be confirmed</li>
+<li data-zh="营业时间待确认">Hours to be confirmed</li>
+<li data-zh="社交账号待确认">Social profiles to be confirmed</li>
+</ul>
+</div>
+</div>
+<div class="wrap footer-base">
+<p data-zh="&copy; 2026 Little Nonya。供客户审看的原型。价格、地址、电话和营业时间尚未确认。">&copy; 2026 Little Nonya. Prototype for client review. Prices, address, telephone and hours are not yet confirmed.</p>
+<p><a data-zh="隐私说明" href="privacy.html">Privacy note</a></p>
+</div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>
