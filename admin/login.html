@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Little Nonya Admin · Sign in</title>
+  <link rel="stylesheet" href="css/admin.css?v=7">
+</head>
+<body class="admin-body admin-login-page">
+  <main class="admin-auth-card">
+    <div class="admin-brand">
+      <div class="admin-brand-mark">LN</div>
+      <div>
+        <strong data-i18n="app.name">Little Nonya Admin</strong>
+        <span>Website CMS</span>
+      </div>
+    </div>
+    <h1 data-i18n="label.signInTitle">Sign in to Little Nonya</h1>
+    <p data-i18n="label.signInSubtitle">Sign in to edit the website, menus, specials, gallery, and guest messages.</p>
+
+    <form id="admin-login-form" class="admin-form" novalidate>
+      <div class="admin-form-grid">
+        <div class="admin-field admin-field-full">
+          <label for="admin-login-password" data-i18n="label.password">Password</label>
+          <input id="admin-login-password" name="password" type="password" autocomplete="current-password" required maxlength="512" autofocus>
+        </div>
+      </div>
+      <div id="admin-login-message" aria-live="polite"></div>
+      <div class="admin-auth-actions">
+        <button type="submit" class="button primary" data-i18n="nav.login">Sign in</button>
+        <button type="button" id="admin-language-toggle" class="button secondary admin-language-toggle">中文</button>
+      </div>
+    </form>
+
+    <form id="admin-forgot-form" class="admin-form" novalidate hidden>
+      <div class="admin-form-grid">
+        <div class="admin-field admin-field-full">
+          <label for="admin-forgot-email" data-i18n="label.email">Email</label>
+          <input id="admin-forgot-email" name="email" type="email" autocomplete="email" required maxlength="255">
+        </div>
+      </div>
+      <div id="admin-forgot-message" aria-live="polite"></div>
+      <div class="admin-auth-actions">
+        <button type="submit" class="button primary" data-i18n="label.resetInstructions">Send reset instructions</button>
+        <button type="button" id="admin-back-to-login" class="button secondary" data-i18n="label.backToLogin">Back to sign in</button>
+      </div>
+    </form>
+
+    <div class="admin-auth-links">
+      <a href="../index.html">Back to site</a>
+      <button type="button" id="admin-forgot-toggle" class="button link small" data-i18n="label.forgot">Forgot password?</button>
+    </div>
+  </main>
+  <div id="admin-toasts" class="admin-toasts" aria-live="polite"></div>
+  <script src="js/admin-api.js?v=5"></script>
+  <script src="js/admin-ui.js?v=5"></script>
+  <script src="js/admin-auth.js?v=8"></script>
+</body>
+</html>

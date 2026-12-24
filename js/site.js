@@ -1,4 +1,65 @@
 (function () {
+  (function initBrandLoader() {
+    var count = 0;
+    var overlay = null;
+    function ensureStyle() {
+      if (document.getElementById("ln-brand-loader-style")) return;
+      var style = document.createElement("style");
+      style.id = "ln-brand-loader-style";
+      style.textContent =
+        ".ln-brand-loader{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:transparent;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:all;isolation:isolate;transform:translateZ(0);}" +
+        ".ln-brand-loader[hidden]{display:none!important;}" +
+        ".ln-brand-loader-text{font-family:'Cormorant Garamond',Palatino,Georgia,serif;font-size:clamp(2.1rem,5vw,3.6rem);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(18,53,43,1);text-shadow:0 2px 18px rgba(243,235,224,.9);user-select:none;will-change:color,text-shadow;transform:translateZ(0);animation:ln-loader-blink 1.15s ease-in-out infinite;}" +
+        "@keyframes ln-loader-blink{0%,100%{color:rgba(18,53,43,1);text-shadow:0 2px 18px rgba(243,235,224,.9);}50%{color:rgba(18,53,43,.18);text-shadow:0 2px 18px rgba(243,235,224,.18);}}";
+      document.head.appendChild(style);
+    }
+    function ensureOverlay() {
+      ensureStyle();
+      if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "ln-brand-loader";
+        overlay.className = "ln-brand-loader";
+        overlay.setAttribute("role", "status");
+        overlay.setAttribute("aria-live", "polite");
+        overlay.setAttribute("aria-label", "Loading");
+        overlay.hidden = true;
+        var label = document.createElement("span");
+        label.className = "ln-brand-loader-text";
+        label.textContent = "Little Nonya";
+        overlay.appendChild(label);
+      }
+      var openDialogs = document.querySelectorAll("dialog[open]");
+      var host = openDialogs.length ? openDialogs[openDialogs.length - 1] : document.body;
+      if (host && overlay.parentNode !== host) host.appendChild(overlay);
+      return overlay;
+    }
+    function show() {
+      count += 1;
+      var el = ensureOverlay();
+      el.hidden = false;
+    }
+    function hide() {
+      count = Math.max(0, count - 1);
+      if (count === 0 && overlay) overlay.hidden = true;
+    }
+    function wrap(promise) {
+      show();
+      return Promise.resolve(promise).then(
+        function (val) { hide(); return val; },
+        function (err) { hide(); throw err; }
+      );
+    }
+    window.LN_LOADER = { show: show, hide: hide, wrap: wrap };
+  })();
+
+  var editCss = document.createElement("link");
+  editCss.rel = "stylesheet";
+  editCss.href = "css/inline-edit.css?v=5";
+  document.head.appendChild(editCss);
+  var editScript = document.createElement("script");
+  editScript.src = "js/ln-inline-edit.js?v=15";
+  document.body.appendChild(editScript);
+
   var header = document.querySelector(".site-header");
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector("#site-nav");
@@ -106,6 +167,9 @@
     if (typeof fillLight === "function" && lightbox && lightbox.open && lightTrigger) fillLight(lightTrigger);
     try { localStorage.setItem("ln-ui-lang", lang); } catch (err) { /* ignore */ }
     window.LN_LANG = lang;
+    if (window.LN_API && typeof window.LN_API.dispatch === "function") {
+      window.LN_API.dispatch("languagechange", { lang: lang });
+    }
   }
 
   document.addEventListener("click", function (event) {
@@ -116,6 +180,8 @@
 
   var lightbox = document.createElement("dialog");
   lightbox.className = "lightbox";
+  lightbox.setAttribute("aria-label", "Photo viewer");
+  lightbox.setAttribute("data-zh-aria", "图片查看");
   lightbox.innerHTML =
     '<div class="lightbox-inner"><img alt=""><div class="lightbox-bar"><p></p><button type="button" data-zh="关闭">Close</button></div></div>';
   document.body.appendChild(lightbox);
@@ -130,6 +196,8 @@
 
   var dishDialog = document.createElement("dialog");
   dishDialog.className = "dish-dialog";
+  dishDialog.setAttribute("aria-label", "Dish details");
+  dishDialog.setAttribute("data-zh-aria", "菜品详情");
   dishDialog.innerHTML =
     '<div class="dish-dialog-inner">' +
       '<img alt="">' +
@@ -138,7 +206,7 @@
         '<p class="name-zh" lang="zh-Hans"></p>' +
         '<p class="name-en"></p>' +
         '<p class="dish-desc"></p>' +
-        '<p class="price-line" data-zh="待确认。未提供价格。"><span class="tag">Placeholder</span> Price to be confirmed. No price was supplied.</p>' +
+        '<p class="price-line" data-zh="店内价格，请向我们的团队咨询。">Price available in store. Please ask our team for details.</p>' +
       '</div>' +
     '</div>';
   document.body.appendChild(dishDialog);
@@ -146,6 +214,7 @@
   var dishZh = dishDialog.querySelector(".name-zh");
   var dishEn = dishDialog.querySelector(".name-en");
   var dishDesc = dishDialog.querySelector(".dish-desc");
+  var dishPrice = dishDialog.querySelector(".price-line");
   dishDialog.querySelector(".dish-close").addEventListener("click", function () {
     dishDialog.close();
   });
@@ -157,14 +226,27 @@
 
   function fillDish(card) {
     var photo = card.querySelector("[data-full]");
+    var full = photo ? photo.getAttribute("data-full") : "";
     var zh = card.querySelector(".name-zh");
     var en = card.querySelector(".name-en");
     var desc = card.querySelector(".dish-desc");
-    dishImg.src = photo ? photo.getAttribute("data-full") : "";
+    var price = card.querySelector(".ln-price");
+    if (full) dishImg.setAttribute("src", full);
+    else dishImg.removeAttribute("src");
     dishImg.alt = (zh ? zh.textContent : "") + (en ? " / " + en.textContent : "");
     dishZh.textContent = zh ? zh.textContent : "";
     dishEn.textContent = en ? en.textContent : "";
     dishDesc.textContent = desc ? desc.textContent : "";
+    if (price && dishPrice) {
+      dishPrice.removeAttribute("data-zh");
+      dishPrice.textContent = price.textContent;
+    } else if (dishPrice && !dishPrice.hasAttribute("data-zh")) {
+      dishPrice.setAttribute("data-zh", "店内价格，请向我们的团队咨询。");
+      dishPrice.setAttribute("data-en-html", "Price available in store. Please ask our team for details.");
+      dishPrice.textContent = document.documentElement.getAttribute("data-lang") === "zh"
+        ? "店内价格，请向我们的团队咨询。"
+        : "Price available in store. Please ask our team for details.";
+    }
   }
 
   function openDish(card) {
@@ -173,11 +255,12 @@
     if (!dishDialog.open) dishDialog.showModal();
   }
 
-  document.querySelectorAll(".menu-card").forEach(function (card) {
-    card.addEventListener("click", function (event) {
-      if (event.target.closest("a")) return;
-      openDish(card);
-    });
+  document.addEventListener("click", function (event) {
+    if (document.body.classList.contains("ln-edit-on")) return;
+    if (event.target.closest(".ln-cms-card-actions, .ln-cms-btn, .ln-cms-strip")) return;
+    var card = event.target.closest(".menu-card");
+    if (!card || event.target.closest("a")) return;
+    openDish(card);
   });
 
   var lightTrigger = null;
@@ -192,6 +275,7 @@
   }
 
   document.addEventListener("click", function (event) {
+    if (document.body.classList.contains("ln-edit-on")) return;
     var trigger = event.target.closest("[data-lightbox]");
     if (!trigger) return;
     lightTrigger = trigger;
@@ -229,6 +313,7 @@
       var data = new FormData(form);
       var box = document.querySelector(resultId);
       if (!box) return;
+      box.setAttribute("aria-live", "polite");
       box.replaceChildren();
       var title = document.createElement("h3");
       title.textContent = typeof titleText === "function" ? titleText() : titleText;
@@ -247,6 +332,7 @@
       });
       box.hidden = false;
       form.reset();
+      if (!box.hasAttribute("tabindex")) box.setAttribute("tabindex", "-1");
       box.focus();
     });
   }
@@ -261,40 +347,42 @@
         if (option.value === interest) select.value = interest;
       });
     }
-    bindPrototypeForm(
-      enquiry,
-      "#enquiry-result",
-      function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "咨询只保留在本页" : "Enquiry kept on this page"; },
-      function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "这是原型。内容没有寄出，也没有保存。正式上线后，表格可以接到预订服务。" : "This is a prototype. Nothing was emailed, stored, or sent to the restaurant. When the site is launched, this form can be connected to a booking service."; },
-      [
-        [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "姓名" : "Name"; }, function (data) { return data.get("name"); }],
-        [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "邮箱" : "Email"; }, function (data) { return data.get("email"); }],
-        [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "电话" : "Telephone"; }, function (data) { return data.get("phone") || (document.documentElement.getAttribute("data-lang") === "zh" ? "未填写" : "Not given"); }],
-        [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "事由" : "Interest"; }, function () {
-          return select && select.selectedIndex >= 0
-            ? select.options[select.selectedIndex].text
-            : "";
-        }],
-        [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "日期" : "Date"; }, function (data) { return data.get("date") || (document.documentElement.getAttribute("data-lang") === "zh" ? "未填写" : "Not given"); }],
-        [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "人数" : "Party size"; }, function (data) { return data.get("party") || (document.documentElement.getAttribute("data-lang") === "zh" ? "未填写" : "Not given"); }],
-        [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "留言" : "Message"; }, function (data) { return data.get("message"); }]
-      ]
-    );
-    enquiry.addEventListener("reset", function () {
-      if (select && interest) {
-        window.setTimeout(function () { select.value = interest; }, 0);
-      }
-    });
+    if (!window.LN_LIVE_FORMS) {
+      bindPrototypeForm(
+        enquiry,
+        "#enquiry-result",
+        function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "感谢您的咨询" : "Thank you for your enquiry"; },
+        function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "感谢您的咨询。如需立即帮助，请致电 +86 19821673197 或发送邮件至 yorkyork9898@163.com。" : "Thank you for your interest. For immediate assistance, please call +86 19821673197 or email yorkyork9898@163.com."; },
+        [
+          [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "姓名" : "Name"; }, function (data) { return data.get("name"); }],
+          [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "邮箱" : "Email"; }, function (data) { return data.get("email"); }],
+          [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "电话" : "Telephone"; }, function (data) { return data.get("phone") || (document.documentElement.getAttribute("data-lang") === "zh" ? "未填写" : "Not given"); }],
+          [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "事由" : "Interest"; }, function () {
+            return select && select.selectedIndex >= 0
+              ? select.options[select.selectedIndex].text
+              : "";
+          }],
+          [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "日期" : "Date"; }, function (data) { return data.get("date") || (document.documentElement.getAttribute("data-lang") === "zh" ? "未填写" : "Not given"); }],
+          [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "人数" : "Party size"; }, function (data) { return data.get("party") || (document.documentElement.getAttribute("data-lang") === "zh" ? "未填写" : "Not given"); }],
+          [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "留言" : "Message"; }, function (data) { return data.get("message"); }]
+        ]
+      );
+      enquiry.addEventListener("reset", function () {
+        if (select && interest) {
+          window.setTimeout(function () { select.value = interest; }, 0);
+        }
+      });
+    }
   }
 
   var feedback = document.querySelector("#feedback-form");
-  if (feedback) {
+  if (feedback && !window.LN_LIVE_FORMS) {
     var mood = feedback.querySelector("select[name='mood']");
     bindPrototypeForm(
       feedback,
       "#feedback-result",
-      function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "反馈只保留在本页" : "Feedback kept on this page"; },
-      function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "这是原型。内容没有送出，也没有发到 Google。评价链接待餐厅确认后再加上。" : "This is a prototype. Nothing was sent, stored, or posted to Google. A review link can be added when the restaurant confirms one."; },
+      function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "感谢您的反馈" : "Thank you for your feedback"; },
+      function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "感谢您分享体验。您的反馈将帮助我们不断提升。" : "We appreciate you sharing your experience. Your feedback helps us improve."; },
       [
         [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "用餐感受" : "Visit"; }, function () {
           return mood && mood.selectedIndex >= 0 ? mood.options[mood.selectedIndex].text : "";
@@ -303,6 +391,14 @@
         [function () { return document.documentElement.getAttribute("data-lang") === "zh" ? "留言" : "Note"; }, function (data) { return data.get("note"); }]
       ]
     );
+  }
+
+  var dateInput = document.getElementById("date");
+  if (dateInput && !dateInput.min) {
+    var today = new Date();
+    var mm = String(today.getMonth() + 1).padStart(2, "0");
+    var dd = String(today.getDate()).padStart(2, "0");
+    dateInput.min = today.getFullYear() + "-" + mm + "-" + dd;
   }
 
   applyUiLang(uiLang());

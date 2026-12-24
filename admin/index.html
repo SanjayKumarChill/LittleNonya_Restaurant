@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Little Nonya Admin</title>
+  <link rel="stylesheet" href="css/admin.css?v=7">
+</head>
+<body class="admin-body">
+  <div id="admin-shell" class="admin-shell" hidden>
+    <aside id="admin-sidebar" class="admin-sidebar">
+      <div class="admin-brand">
+        <div class="admin-brand-mark">LN</div>
+        <div>
+          <strong data-i18n="app.name">Little Nonya Admin</strong>
+          <span>Operations</span>
+        </div>
+      </div>
+      <nav id="admin-nav" aria-label="Admin navigation"></nav>
+    </aside>
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button id="admin-menu-toggle" type="button" class="admin-menu-toggle" aria-label="Toggle navigation" aria-controls="admin-nav" aria-expanded="false">☰</button>
+        <div class="admin-topbar-title">
+          <strong id="admin-current-title">Dashboard</strong>
+          <span id="admin-current-user"></span>
+        </div>
+        <div class="admin-topbar-actions">
+          <a href="../index.html" class="button secondary">Open Website</a>
+          <label for="admin-branch-select" data-i18n="label.branch">Branch</label>
+          <select id="admin-branch-select" aria-label="Branch selector">
+            <option value="" data-i18n="label.allBranches">All branches</option>
+          </select>
+          <button id="admin-language-toggle" type="button" class="button secondary admin-language-toggle">中文</button>
+          <button id="admin-password-link" type="button" class="button secondary" data-i18n="nav.password">Password</button>
+          <button id="admin-sessions-link" type="button" class="button secondary" data-i18n="nav.sessions">Sessions</button>
+          <button id="admin-logout" type="button" class="button secondary" data-i18n="nav.logout">Sign out</button>
+        </div>
+      </header>
+      <main id="admin-view" class="admin-view" tabindex="-1"></main>
+    </div>
+  </div>
+  <div id="admin-loading" class="admin-state admin-state-loading">
+    <div class="admin-state-icon">…</div>
+    <h3 data-i18n="status.loading">Loading…</h3>
+  </div>
+  <div id="admin-toasts" class="admin-toasts" aria-live="polite"></div>
+  <div id="admin-session-expired" class="admin-session-expired" hidden>
+    <div>
+      <h2 data-i18n="status.sessionExpired">Your session has expired. Please sign in again.</h2>
+      <a id="admin-session-login" class="button primary" href="login.html" data-i18n="nav.login">Sign in</a>
+      <p id="admin-session-expired-detail" class="admin-session-expired-detail" hidden></p>
+    </div>
+  </div>
+  <script src="js/admin-api.js?v=5"></script>
+  <script src="js/admin-ui.js?v=5"></script>
+  <script src="js/admin-screens.js?v=5"></script>
+  <script src="js/admin-screens-extra.js?v=6"></script>
+  <script src="js/admin-app.js?v=8"></script>
+</body>
+</html>

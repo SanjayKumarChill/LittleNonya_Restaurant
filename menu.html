@@ -26,13 +26,27 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Noto+Serif+SC:wght@500;600&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
 <link href="css/styles.css" rel="stylesheet"/>
+<link href="https://little-nonya.apps.grok.bot/menu.html" rel="canonical"/>
+<meta content="index, follow" name="robots"/>
+<meta content="website" property="og:type"/>
+<meta content="Little Nonya" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="zh_CN" property="og:locale:alternate"/>
+<meta content="Menu &middot; Little Nonya" property="og:title"/>
+<meta content="The Little Nonya menu: Nyonya mains, kueh and snacks, and desserts. Dish names follow the kitchen&rsquo;s photo files. Prices on request." property="og:description"/>
+<meta content="https://little-nonya.apps.grok.bot/menu.html" property="og:url"/>
+<meta content="https://little-nonya.apps.grok.bot/images/places/storefront-wide.jpg" property="og:image"/>
+<meta content="image/jpeg" property="og:image:type"/>
+<meta content="1600" property="og:image:width"/>
+<meta content="900" property="og:image:height"/>
+<meta content="Little Nonya 娘惹园 storefront in Shanghai." property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Menu &middot; Little Nonya" name="twitter:title"/>
+<meta content="The Little Nonya menu: Nyonya mains, kueh and snacks, and desserts. Dish names follow the kitchen&rsquo;s photo files. Prices on request." name="twitter:description"/>
+<meta content="https://little-nonya.apps.grok.bot/images/places/storefront-wide.jpg" name="twitter:image"/>
+<meta content="Little Nonya 娘惹园 storefront in Shanghai." name="twitter:image:alt"/>
 </head>
-<meta property="og:image" content="https://little-nonya.apps.grok.bot/__cursor/preview.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cursor">
-<meta name="twitter:card" content="summary_large_image"><body>
+<body>
 <a class="skip" data-zh="跳到正文" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="header-inner">
@@ -60,7 +74,7 @@
 <button aria-pressed="true" data-lang-choice="en" type="button">EN</button>
 <button aria-pressed="false" data-lang-choice="zh" type="button">中文</button>
 </div>
-<a class="btn btn-small header-cta" data-zh="到店 / 预订" href="visit.html">Visit / Reserve</a>
+<a class="btn btn-small header-cta" data-zh="到店 / 咨询" href="visit.html">Visit / Enquire</a>
 </div>
 </header>
 <main id="main">
@@ -69,7 +83,7 @@
 <p class="eyebrow" data-zh="菜单">The menu</p>
 <h1 data-zh="菜单">The menu</h1>
 <p class="lede" data-zh="下面每道菜都用厨房照片上的名字。一份文件若有不止一个名字，全部保留。中文与英文都留在卡片上。">Every dish below uses the name on the kitchen&rsquo;s photograph. Where a file lists more than one name, all of them are shown. English and Chinese both stay on the card.</p>
-<p class="price-note" data-zh="价格面议。这个原型没有收到价格，所以不列数字。">Prices on request. No prices were supplied for this prototype, so none are shown.</p>
+<p class="price-note" data-zh="价格以店内为准，欢迎向我们的团队咨询最新价格。">Prices are available in store. Please ask our team for the latest menu pricing.</p>
 <p class="meta" data-zh-html="<a href='table-qr.html'>桌牌</a> · 同一份菜，也可看<a href='table-menu.html'>手机菜单</a>。"><a href="table-qr.html">Table QR card</a> &middot; the same dishes on a <a href="table-menu.html">phone menu</a>.</p>
 <div aria-label="Filter the menu" data-zh-aria="筛选菜单" class="filters">
 <button aria-pressed="true" data-filter="all" data-zh="全部" type="button">All</button>
@@ -81,6 +95,7 @@
 <button aria-pressed="false" data-filter="plates" data-zh="餐盘" type="button">Plates</button>
 <button aria-pressed="false" data-filter="desserts" data-zh="甜品" type="button">Desserts</button>
 <button aria-pressed="false" data-filter="drinks" data-zh="饮品" type="button">Drinks</button>
+<button aria-pressed="false" data-filter="purple" data-zh="紫韵南洋" type="button">Purple collection</button>
 </div>
 </div>
 </header>
@@ -868,18 +883,114 @@
 </div>
 </div>
 </section>
-</main>
-<section class="section" id="whatsapp">
+<section class="menu-block" data-group="purple" id="purple">
 <div class="wrap">
-<div class="panel wa-panel">
-<span class="tag" data-zh="待确认">Placeholder</span>
-<h2 data-zh="蛋糕订单与团体预订的 WhatsApp">WhatsApp for cake orders and group bookings</h2>
-<p data-zh="没有提供 WhatsApp 号码。这个按钮不会打开对话，也不使用一个临时号码。">No WhatsApp number was provided. This button does not open a chat, and it does not use a stand-in number.</p>
-<button class="btn" data-wa="wa-note" data-zh="WhatsApp 咨询" type="button">WhatsApp enquiry</button>
-<p class="form-note" data-zh="WhatsApp 号码待确认。没有打开任何页面。" hidden="" id="wa-note">WhatsApp number to be confirmed. Nothing was opened.</p>
+<h2 data-zh="紫韵南洋">In the purple collection</h2>
+<p class="meta" data-zh="吐司海报印着自己的名字。其余名字是对照片的描述。">The toast poster prints its own name. The other names describe the photographs.</p>
+<div class="menu-grid">
+<article class="menu-card" id="ube-toast">
+<button class="zoom dish-hit" data-alt="紫山药芋泥黄油吐司 / Ube Taro Butter Pandan Toast" data-dish="" data-full="images/specials/ube-toast-poster.jpg" type="button">
+<picture>
+<source srcset="images/specials/ube-toast-poster.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/specials/ube-toast-poster.jpg" width="1600"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">紫山药芋泥黄油吐司</p>
+<p class="name-en">Ube Taro Butter Pandan Toast</p>
+</div>
+<p class="dish-desc" data-zh="这张海报印着紫山药芋泥黄油吐司与 UBE TARO BUTTER PANDAN TOAST。香兰吐司，紫色馅与黄油。">Printed on this poster: 紫山药芋泥黄油吐司 and UBE TARO BUTTER PANDAN TOAST. Pandan toast with a purple filling and butter.</p>
+</div>
+</article>
+<article class="menu-card" id="ube-waffle">
+<button class="zoom dish-hit" data-alt="紫山药芋泥华夫 / Ube Taro Waffle" data-dish="" data-full="images/specials/ube-waffle.jpg" type="button">
+<picture>
+<source srcset="images/specials/ube-waffle.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/specials/ube-waffle.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">紫山药芋泥华夫</p>
+<p class="name-en">Ube Taro Waffle</p>
+</div>
+<p class="dish-desc" data-zh="系列中的一块紫色华夫。">A purple waffle from the collection.</p>
+</div>
+</article>
+<article class="menu-card" id="ube-roll">
+<button class="zoom dish-hit" data-alt="紫山药芋泥蛋糕卷 / Ube Taro Roll Cake" data-dish="" data-full="images/specials/ube-roll.jpg" type="button">
+<picture>
+<source srcset="images/specials/ube-roll.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/specials/ube-roll.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">紫山药芋泥蛋糕卷</p>
+<p class="name-en">Ube Taro Roll Cake</p>
+</div>
+<p class="dish-desc" data-zh="紫色蛋糕卷，馅是浅色的。">A purple roll cake with a pale filling.</p>
+</div>
+</article>
+<article class="menu-card" id="ube-kueh">
+<button class="zoom dish-hit" data-alt="紫山药千层糕 / Ube Layered Kueh" data-dish="" data-full="images/specials/ube-kueh.jpg" type="button">
+<picture>
+<source srcset="images/specials/ube-kueh.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/specials/ube-kueh.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">紫山药千层糕</p>
+<p class="name-en">Ube Layered Kueh</p>
+</div>
+<p class="dish-desc" data-zh="紫色与浅色相间的层糕。">Layered purple and pale kueh.</p>
+</div>
+</article>
+<article class="menu-card" id="vienna-ube">
+<button class="zoom dish-hit" data-alt="维也纳紫山药 / Vienna Ube" data-dish="" data-full="images/specials/vienna-ube.jpg" type="button">
+<picture>
+<source srcset="images/specials/vienna-ube.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/specials/vienna-ube.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">维也纳紫山药</p>
+<p class="name-en">Vienna Ube</p>
+</div>
+<p class="dish-desc" data-zh="杯子上印着 VIENNA UBE。紫色底、白色一层，以及撒了紫色粉的奶油。">The cup prints VIENNA UBE. A purple base, a white layer, and a purple-dusted cream.</p>
+</div>
+</article>
+<article class="menu-card" id="ube-drink">
+<button class="zoom dish-hit" data-alt="青紫双色冰饮 / Iced Green-and-Ube Drink" data-dish="" data-full="images/specials/ube-drink.jpg" type="button">
+<picture>
+<source srcset="images/specials/ube-drink.webp" type="image/webp"/>
+<img alt="" height="1600" src="images/specials/ube-drink.jpg" width="1200"/>
+</picture>
+</button>
+<div class="body">
+<div class="dish-names">
+<p class="name-zh" lang="zh-Hans">青紫双色冰饮</p>
+<p class="name-en">Iced Green-and-Ube Drink</p>
+</div>
+<p class="dish-desc" data-zh="冰饮，绿色一层盖在紫色一层上。照片没有给绿色那层起名。">An iced drink with a green layer over a purple layer. The green layer is not named on the photograph.</p>
+</div>
+</article>
 </div>
 </div>
 </section>
+<section class="section" id="whatsapp">
+<div class="wrap">
+<div class="panel wa-panel">
+<h2 data-zh="咨询">Enquiries</h2>
+<p data-zh="如需蛋糕定制、团体活动或活动外烩咨询，欢迎致电或来信联系我们。">For cake orders, events, or catering enquiries, reach us by phone or email.</p>
+<a class="btn" data-zh="邮件咨询" href="mailto:yorkyork9898@163.com">Email to enquire</a>
+</div>
+</div>
+</section>
+</main>
 <footer class="site-footer">
 <div class="wrap footer-grid">
 <div>
@@ -904,18 +1015,19 @@
 <div>
 <h2 data-zh="到店">Visit</h2>
 <ul>
-<li data-zh="地址待确认">Address to be confirmed</li>
-<li data-zh="电话待确认">Telephone to be confirmed</li>
-<li data-zh="营业时间待确认">Hours to be confirmed</li>
-<li data-zh="社交账号待确认">Social profiles to be confirmed</li>
+<li data-zh="中国上海市虹口区东长治路399号双狮汇B1-12">B1-12, Twin Lions Plaza, 399 Dong Changzhi Road, Hongkou District, Shanghai, China</li>
+<li><a href="tel:+8619821673197">+86 19821673197</a></li>
+<li><a href="mailto:yorkyork9898@163.com">yorkyork9898@163.com</a></li>
 </ul>
 </div>
 </div>
 <div class="wrap footer-base">
-<p data-zh="&copy; 2026 Little Nonya。供客户审看的原型。价格、地址、电话和营业时间尚未确认。">&copy; 2026 Little Nonya. Prototype for client review. Prices, address, telephone and hours are not yet confirmed.</p>
-<p><a data-zh="隐私说明" href="privacy.html">Privacy note</a></p>
+<p data-zh="&copy; 2026 娘惹园 Little Nonya。保留所有权利。">&copy; 2026 Little Nonya. All rights reserved.</p>
+<p><a data-zh="隐私说明" href="privacy.html">Privacy note</a> &middot; <a data-zh="管理" href="admin/login.html">Admin</a></p>
 </div>
 </footer>
-<script src="js/site.js"></script>
+<script src="js/ln-api.js?v=3"></script>
+<script src="js/ln-content.js?v=13"></script>
+<script src="js/site.js?v=8"></script>
 </body>
 </html>
