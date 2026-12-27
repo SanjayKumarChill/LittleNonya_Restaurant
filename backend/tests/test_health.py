@@ -111,6 +111,9 @@ def test_production_configuration_accepts_safe_values() -> None:
         ADMIN_COOKIE_SECURE=True,
         ADMIN_ALLOWED_ORIGINS="https://little-nonya.example.com",
         ADMIN_PASSWORD_RESET_FRONTEND_URL="https://little-nonya.example.com/admin/reset-password",
+        ADMIN_EMAIL="owner@example.com",
+        SMTP_HOST="smtpdm.aliyun.com",
+        SMTP_FROM="noreply@example.com",
         LOG_LEVEL="INFO",
         _env_file=None,
     )

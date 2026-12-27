@@ -32,15 +32,12 @@
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
+      var email = (form.elements.email.value || "").trim();
       var password = form.elements.password.value;
       var button = form.querySelector('button[type="submit"]');
       message(messageBox, "");
-      if (!password) {
-        message(messageBox, UI.t("label.required"), "error");
-        return;
-      }
       button.disabled = true;
-      API.login("admin@local", password).then(function () {
+      API.login(email, password).then(function () {
         return API.me();
       }).then(function (admin) {
         UI.setPermissions(admin.permissions || []);
@@ -50,10 +47,7 @@
         }
         window.location.href = returnTo ? "../" + returnTo : "../index.html";
       }).catch(function (err) {
-        var text = err && err.status === 401 && err.detail
-          ? String(err.detail)
-          : UI.apiError(err);
-        message(messageBox, text, "error");
+        message(messageBox, "Invalid email or password", "error");
         button.disabled = false;
       });
     });

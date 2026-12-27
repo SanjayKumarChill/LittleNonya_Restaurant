@@ -228,7 +228,7 @@ def test_alembic_single_head_revision() -> None:
     cfg = Config(str(backend_dir / "alembic.ini"))
     cfg.set_main_option("script_location", str(backend_dir / "migrations"))
     script = ScriptDirectory.from_config(cfg)
-    assert script.get_heads() == ["d5f2b3c4e1a9"]
+    assert script.get_heads() == ["e7a1c4b8d2f0"]
 
 
 @pytest.mark.asyncio
@@ -239,7 +239,7 @@ async def test_idle_session_expires_and_revokes_after_timeout() -> None:
     from app.services.admin_auth import find_current_admin
 
     raw_token = "idle-test-token"
-    stale_time = datetime.now(timezone.utc) - timedelta(seconds=120)
+    stale_time = datetime.now(timezone.utc) - timedelta(seconds=1900)
     fake_session = SimpleNamespace(
         id=uuid4(),
         session_token_hash=session_token_hash(raw_token),

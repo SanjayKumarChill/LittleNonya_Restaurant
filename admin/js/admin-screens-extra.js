@@ -47,7 +47,9 @@
           { key: "actions", labelKey: "label.actions", render: function (row) {
             var buttons = [
               ui.node("button", { type: "button", class: "button secondary small", text: ui.t("action.edit"), onclick: function () { editItem(row, collections); } }),
-              ui.node("button", { type: "button", class: "button danger small", text: ui.t("action.delete"), onclick: function () { deactivateItem(row); } })
+              row.deleted_at
+                ? ui.node("button", { type: "button", class: "button secondary small", text: "Restore", onclick: function () { restoreItem(row); } })
+                : ui.node("button", { type: "button", class: "button danger small", text: ui.t("action.delete"), onclick: function () { deactivateItem(row); } })
             ];
             if (selectedBranch) {
               buttons.push(ui.node("button", { type: "button", class: "button secondary small", text: ui.t("label.price"), onclick: function () { addSpecialPrice(row); } }));
@@ -77,7 +79,9 @@
           { key: "actions", labelKey: "label.actions", render: function (row) {
             return util.action([
               ui.node("button", { type: "button", class: "button secondary small", text: ui.t("action.edit"), onclick: function () { editCollection(row); } }),
-              row.deleted_at ? null : ui.node("button", { type: "button", class: "button danger small", text: ui.t("action.delete"), onclick: function () { deactivateCollection(row); } })
+              row.deleted_at
+                ? ui.node("button", { type: "button", class: "button secondary small", text: "Restore", onclick: function () { restoreCollection(row); } })
+                : ui.node("button", { type: "button", class: "button danger small", text: ui.t("action.delete"), onclick: function () { deactivateCollection(row); } })
             ]);
           } }
         ], collections);
@@ -250,6 +254,20 @@
           });
         }
       });
+    }
+
+    function restoreItem(item) {
+      api.post("/admin/special-items/" + encodeURIComponent(item.id) + "/restore", {}).then(function () {
+        ui.toast("Restored", "success");
+        load();
+      }).catch(function (err) { ui.toast(ui.apiError(err), "error"); });
+    }
+
+    function restoreCollection(item) {
+      api.post("/admin/special-collections/" + encodeURIComponent(item.id) + "/restore", {}).then(function () {
+        ui.toast("Restored", "success");
+        load();
+      }).catch(function (err) { ui.toast(ui.apiError(err), "error"); });
     }
 
     function deactivateItem(item) {
@@ -704,8 +722,42 @@
     });
   }
 
+  function siteSettings(host) {
+    if (!util.guardAny(host, ["site.content.manage", "restaurant.manage"])) return Promise.resolve(false);
+    set(host, ui.loading());
+    return api.get("/admin/site/settings").catch(function () { return api.publicGet("/site/settings"); }).then(function (settings) {
+      settings = settings || {};
+      var form = ui.node("form", { class: "admin-form" });
+      var fields = [
+        { name: "dianping_url", label: "Dianping review URL" },
+        { name: "map_query_zh", label: "Chinese map search text" },
+        { name: "map_amap_url", label: "Amap URL" },
+        { name: "map_baidu_url", label: "Baidu Maps URL" },
+        { name: "address_zh", label: "Chinese address" }
+      ];
+      fields.forEach(function (field) {
+        form.appendChild(ui.field({ name: field.name, label: field.label, full: true }, settings[field.name] || ""));
+      });
+      form.appendChild(ui.node("p", { class: "admin-inline-meta", text: "Leave the Dianping URL empty to hide the review panel. Leave a map URL empty to build it from the Chinese search text." }));
+      form.appendChild(ui.node("button", { type: "submit", class: "button primary", text: ui.t("action.save") }));
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var body = {};
+        fields.forEach(function (field) { body[field.name] = (form.elements[field.name].value || "").trim(); });
+        api.put("/admin/site/settings", body).then(function () {
+          ui.toast(ui.t("status.saved"), "success");
+        }).catch(function (err) { ui.toast(ui.apiError(err), "error"); });
+      });
+      set(host, [head("nav.settings", ""), ui.section(ui.t("nav.settings"), form)]);
+      return true;
+    }).catch(function (err) {
+      set(host, ui.errorBlock(ui.apiError(err), function () { siteSettings(host); }));
+      return false;
+    });
+  }
+
   screens.specials = specials;
-  screens.gallery = gallery;
+  screens.settings = siteSettings;
   screens.enquiries = function (host) {
     return operationsGap(host, "nav.enquiries", "label.pending");
   };

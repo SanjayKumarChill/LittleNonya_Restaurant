@@ -18,7 +18,7 @@ logger = get_logger(__name__)
 
 
 def build_asyncpg_url_and_connect_args(raw_url: str) -> tuple[str, dict[str, Any]]:
-    """Translate libpq-style SSL params and configure asyncpg for Supabase."""
+    """Translate libpq-style SSL params for asyncpg against plain PostgreSQL."""
     parsed = urlsplit(raw_url)
     query = parse_qs(parsed.query, keep_blank_values=True)
     connect_args: dict[str, Any] = {}
@@ -30,17 +30,25 @@ def build_asyncpg_url_and_connect_args(raw_url: str) -> tuple[str, dict[str, Any
 
     if sslmode in {"require", "verify-ca", "verify-full"}:
         connect_args["ssl"] = "require"
-    elif "ssl" not in query and (host.endswith(".supabase.co") or host.endswith(".supabase.com")):
+    elif "ssl" not in query and (settings_ssl_required()):
         connect_args["ssl"] = "require"
 
-    # Supabase poolers (PgBouncer) require disabling prepared statement caches.
-    if host.endswith(".pooler.supabase.com") or parsed.port == 6543:
+    # Transaction poolers (PgBouncer) require disabling prepared statement caches.
+    if parsed.port == 6543 or settings_disable_statement_cache():
         connect_args["statement_cache_size"] = 0
         connect_args["prepared_statement_cache_size"] = 0
 
     clean_query = urlencode(query, doseq=True)
     clean_url = urlunsplit((parsed.scheme, parsed.netloc, parsed.path, clean_query, parsed.fragment))
     return clean_url, connect_args
+
+
+def settings_ssl_required() -> bool:
+    return bool(getattr(settings, "database_ssl_require", False))
+
+
+def settings_disable_statement_cache() -> bool:
+    return bool(getattr(settings, "db_disable_statement_cache", False))
 
 
 def get_database_url() -> str:

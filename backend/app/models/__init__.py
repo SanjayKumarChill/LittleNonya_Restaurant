@@ -22,6 +22,7 @@ from app.models.menu import (
 )
 from app.models.reference import Currency, Language
 from app.models.restaurant import Restaurant, RestaurantOpeningHours
+from app.models.site import SiteOverride, SiteSetting
 from app.models.social import SocialLink
 from app.models.special import (
     SpecialCollection,
@@ -64,4 +65,6 @@ __all__ = [
     "GalleryImage",
     "GalleryImageTranslation",
     "SocialLink",
+    "SiteOverride",
+    "SiteSetting",
 ]

@@ -11,20 +11,31 @@
       document.documentElement.lang = "zh-Hans";
       document.documentElement.setAttribute("data-lang", "zh");
     }
+    document.addEventListener("DOMContentLoaded", function () {
+      var zh = document.documentElement.getAttribute("data-lang") === "zh";
+      var title = document.querySelector("title");
+      var desc = document.querySelector('meta[name="description"]');
+      if (title) {
+        if (!title.getAttribute("data-en")) title.setAttribute("data-en", title.textContent);
+        title.textContent = zh ? (title.getAttribute("data-zh") || title.textContent) : title.getAttribute("data-en");
+      }
+      if (desc) {
+        if (!desc.getAttribute("data-en")) desc.setAttribute("data-en", desc.getAttribute("content") || "");
+        desc.setAttribute("content", zh ? (desc.getAttribute("data-zh") || desc.getAttribute("content")) : desc.getAttribute("data-en"));
+      }
+    });
   } catch (err) {}
 })();
 </script>
 
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title data-zh="Little Nonya · 娘惹园 — 真正的娘惹手艺">Little Nonya &middot; 娘惹园 &mdash; True Nyonya Craft</title>
-<meta content="Little Nonya (娘惹园) is a Nyonya and Peranakan restaurant, bakery and cultural brand. True Nyonya Craft, A Taste of Singapore. Founded in 2019." name="description"/>
+<title data-zh="娘惹园 Little Nonya — 真正的娘惹手艺 · 上海" data-en="Little Nonya · 娘惹园 — True Nyonya Craft, Shanghai">Little Nonya · 娘惹园 — True Nyonya Craft, Shanghai</title>
+<meta content="Little Nonya (娘惹园) is a Nyonya and Peranakan restaurant and bakery in Shanghai. True Nyonya Craft, A Taste of Singapore. Founded in 2019." data-zh="娘惹园 Little Nonya 是上海的娘惹与峇峇餐厅及烘焙品牌。真正的娘惹手艺，新加坡之味。创立于2019年。" name="description"/>
 <meta content="#12352b" name="theme-color"/>
 <link href="favicon.ico" rel="icon"/>
 <link href="images/brand/apple-touch.png" rel="apple-touch-icon"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Noto+Serif+SC:wght@500;600&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="fonts/fonts.css" rel="stylesheet"/>
 <link href="css/styles.css?v=2" rel="stylesheet"/>
 <script type="application/ld+json">
   {
@@ -58,6 +69,7 @@
 <meta content="Little Nonya (娘惹园) is a Nyonya and Peranakan restaurant, bakery and cultural brand. True Nyonya Craft, A Taste of Singapore. Founded in 2019." name="twitter:description"/>
 <meta content="https://little-nonya.apps.grok.bot/images/places/storefront-wide.jpg" name="twitter:image"/>
 <meta content="Little Nonya 娘惹园 storefront in Shanghai." name="twitter:image:alt"/>
+<!-- Baidu site verification: add <meta name="baidu-site-verification" content="TOKEN_FROM_CLIENT" /> when the client provides the code. -->
 </head>
 <body>
 <a class="skip" data-zh="跳到正文" href="#main">Skip to content</a>
@@ -112,7 +124,7 @@
 </picture>
 </figure>
 </div>
-<aside aria-label="Specials" data-zh-aria="特选" class="hero-side-specials">
+<aside aria-label="Specials" data-zh-aria="特选" class="hero-side-specials" hidden>
 <p class="eyebrow hss-title" data-zh="此刻 &middot; 特选">Now &middot; Specials</p>
 <a class="hss-link" data-zh="查看特选 &rarr;" href="specials.html">View specials &rarr;</a>
 </aside>
@@ -343,11 +355,11 @@
 </div>
 <div class="wrap footer-base">
 <p data-zh="&copy; 2026 娘惹园 Little Nonya。保留所有权利。">&copy; 2026 Little Nonya. All rights reserved.</p>
-<p><a data-zh="隐私说明" href="privacy.html">Privacy note</a>  <a class="adminspace" data-zh="管理" href="admin/login.html">Admin</a></p>
+<p><a data-zh="隐私说明" href="privacy.html">Privacy note</a></p>
 </div>
 </footer>
-<script src="js/ln-api.js?v=3"></script>
-<script src="js/ln-content.js?v=15"></script>
-<script src="js/site.js?v=8"></script>
+<script src="js/ln-api.js?v=4"></script>
+<script src="js/ln-content.js?v=17"></script>
+<script src="js/site.js?v=9"></script>
 </body>
 </html>

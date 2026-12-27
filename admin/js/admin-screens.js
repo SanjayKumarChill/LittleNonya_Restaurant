@@ -201,7 +201,7 @@
           ["specials", "nav.specials", "special.manage"],
           ["users", "nav.users", "admin.user.manage"],
           ["roles", "nav.roles", "admin.rbac.manage"],
-          ["gallery", "nav.gallery", "menu.manage"]
+          ["settings", "nav.settings", "restaurant.manage"]
         ].forEach(function (item) {
           if (!ui.can(item[2])) return;
           links.push(ui.node("button", {
@@ -289,7 +289,6 @@
         { name: "phone", labelKey: "label.phone", maxlength: 40 },
         { name: "whatsapp", labelKey: "label.whatsapp", maxlength: 40 },
         { name: "email", labelKey: "label.email", type: "email", maxlength: 255 },
-        { name: "google_maps_url", labelKey: "label.googleMaps", type: "url", full: true },
         { name: "is_active", labelKey: "label.active", type: "checkbox" }
       ];
     }
@@ -318,7 +317,6 @@
             phone: nullable(values.phone.trim()),
             whatsapp: nullable(values.whatsapp.trim()),
             email: nullable(values.email.trim()),
-            google_maps_url: nullable(values.google_maps_url.trim()),
             is_active: values.is_active
           }).then(function () {
             ui.toast(ui.t("status.saved"), "success");
@@ -341,7 +339,6 @@
             phone: nullable(values.phone.trim()),
             whatsapp: nullable(values.whatsapp.trim()),
             email: nullable(values.email.trim()),
-            google_maps_url: nullable(values.google_maps_url.trim()),
             is_active: values.is_active
           }).then(function () {
             ui.toast(ui.t("status.saved"), "success");
@@ -622,10 +619,19 @@
     return draft;
   }
 
+  function translationFor(row, language) {
+    var list = (row && row.translations) || [];
+    for (var i = 0; i < list.length; i += 1) {
+      if (list[i].language_code === language) return list[i];
+    }
+    return {};
+  }
+
   function translations(host) {
     if (!guardAny(host, ["menu.manage", "special.manage"])) return Promise.resolve(false);
     var type = "category";
     var selected = "";
+    var language = "en";
     var draft = {};
 
     function entitiesFor(kind) {
@@ -666,12 +672,12 @@
           kindSelect.appendChild(ui.node("option", { value: option.value, text: option.label, selected: option.value === type }));
         });
         var current = rows.filter(function (row) { return row.id === selected; })[0];
-        var previewButton = ui.node("button", {
-          type: "button",
-          class: "button secondary",
-          text: ui.t("action.view"),
-          disabled: !current || !branch(),
-          onclick: function () { preview(current); }
+        var langSelect = ui.node("select", {
+          "aria-label": "Language",
+          onchange: function () { language = langSelect.value; load(); }
+        });
+        [{ value: "en", label: "English" }, { value: "zh-Hans", label: "中文" }].forEach(function (option) {
+          langSelect.appendChild(ui.node("option", { value: option.value, text: option.label, selected: option.value === language }));
         });
         var editButton = ui.node("button", {
           type: "button",
@@ -680,15 +686,21 @@
           disabled: !current,
           onclick: function () { edit(current); }
         });
+        var currentTr = current ? translationFor(current, language) : {};
+        var otherTr = current ? translationFor(current, language === "en" ? "zh-Hans" : "en") : {};
         set(host, [
           head("nav.translations", "status.translationNote"),
           ui.notice(ui.t("status.translationNote")),
-          ui.toolbar([kindSelect, select, previewButton, editButton]),
+          ui.toolbar([kindSelect, select, langSelect, editButton]),
           ui.section(ui.t("label.details"), current ? ui.node("dl", { class: "admin-details" }, [
             ui.node("dt", { text: ui.t("label.code") }),
             ui.node("dd", { text: current.item_code || current.category_code || current.collection_code }),
-            ui.node("dt", { text: ui.t("label.branch") }),
-            ui.node("dd", { text: branch() ? branch().label : ui.t("status.noBranch") })
+            ui.node("dt", { text: language === "en" ? "English name" : "中文名称" }),
+            ui.node("dd", { text: currentTr.name || currentTr.title || "—" }),
+            ui.node("dt", { text: language === "en" ? "English description" : "中文描述" }),
+            ui.node("dd", { text: currentTr.description || "—" }),
+            ui.node("dt", { text: language === "en" ? "中文 (unchanged by this save)" : "English (unchanged by this save)" }),
+            ui.node("dd", { text: otherTr.name || otherTr.title || "—" })
           ]) : ui.empty())
         ]);
       }).catch(function (err) {
@@ -734,19 +746,33 @@
     }
 
     function edit(item) {
+      var currentTr = translationFor(item, language);
+      var isZh = language === "zh-Hans";
       ui.formDialog({
-        title: ui.t("action.edit") + " " + (item.item_code || item.category_code || item.collection_code),
-        fields: translationFields(false),
-        values: draft,
+        title: ui.t("action.edit") + " " + (item.item_code || item.category_code || item.collection_code) + " · " + (isZh ? "中文" : "English"),
+        fields: isZh
+          ? [
+              { name: "zhName", labelKey: "label.zhName", required: true, maxlength: 160 },
+              { name: "zhDescription", labelKey: "label.zhDescription", type: "textarea", maxlength: 2000 }
+            ]
+          : [
+              { name: "enName", labelKey: "label.enName", required: true, maxlength: 160 },
+              { name: "enDescription", labelKey: "label.enDescription", type: "textarea", maxlength: 2000 }
+            ],
+        values: isZh
+          ? { zhName: currentTr.name || currentTr.title || "", zhDescription: currentTr.description || "" }
+          : { enName: currentTr.name || currentTr.title || "", enDescription: currentTr.description || "" },
         note: ui.t("status.translationNote"),
         onSubmit: function (values) {
-          var translations = translationsFrom(values);
-          if (!translations.length) {
+          var name = String((isZh ? values.zhName : values.enName) || "").trim();
+          var description = nullable(String((isZh ? values.zhDescription : values.enDescription) || "").trim());
+          if (!name) {
             ui.toast(ui.t("label.required"), "error");
             return Promise.reject(new Error(ui.t("label.required")));
           }
-          return api.patch(patchPath(type, item.id), { translations: translations }).then(function () {
-            draft = {};
+          return api.patch(patchPath(type, item.id), {
+            translations: [{ language_code: language, name: name, description: description }]
+          }).then(function () {
             ui.toast(ui.t("status.saved"), "success");
             load();
           });

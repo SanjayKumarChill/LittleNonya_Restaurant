@@ -24,8 +24,8 @@
     { id: "pricing", labelKey: "nav.pricing", icon: "$", group: "label.operations", permissions: ["menu.manage", "special.manage"] },
     { id: "availability", labelKey: "nav.availability", icon: "◷", group: "label.operations", permissions: ["menu.manage", "special.manage"] },
     { id: "specials", labelKey: "nav.specials", icon: "★", group: "label.operations", permissions: ["special.manage"] },
-    { id: "gallery", labelKey: "nav.gallery", icon: "▣", group: "label.operations", permissions: ["gallery.manage", "menu.manage"] },
     { id: "enquiries", labelKey: "nav.enquiries", icon: "✉", group: "label.operations", permissions: ["inbox.manage", "dashboard.read"] },
+    { id: "settings", labelKey: "nav.settings", icon: "⚙", group: "label.system", permissions: ["site.content.manage", "restaurant.manage"] },
     { id: "feedback", labelKey: "nav.feedback", icon: "☆", group: "label.operations", permissions: ["inbox.manage", "dashboard.read"] },
     { id: "users", labelKey: "nav.users", icon: "☺", group: "label.people", permissions: ["admin.user.manage"] },
     { id: "roles", labelKey: "nav.roles", icon: "⚿", group: "label.people", permissions: ["admin.rbac.manage"] },
@@ -294,7 +294,7 @@
   }
 
   function startAdminIdleGuard() {
-    var IDLE_MS = 60 * 1000;
+    var IDLE_MS = ((state.me && state.me.idle_timeout_seconds) || 1800) * 1000;
     var ACTIVE_KEY = "ln-admin-last-active";
     var LOGOUT_KEY = "ln-admin-signed-out";
     var timer = null;

@@ -25,7 +25,9 @@ from app.routes.public_site import router as public_site_router
 from app.routes.reference import router as reference_router
 from app.routes.restaurants import router as restaurants_router
 from app.routes.site_content import admin_router as site_content_admin_router
+from app.routes.site_content import admin_settings_router
 from app.routes.site_content import public_router as site_content_public_router
+from app.routes.site_content import public_settings_router
 from app.routes.social import router as social_router
 from app.routes.special import router as special_router
 
@@ -50,6 +52,19 @@ def _safe_validation_errors(exc: RequestValidationError) -> list[dict[str, objec
 async def lifespan(app: FastAPI):
     settings.validate_for_environment()
     logger.info("Starting %s (%s)", settings.app_name, settings.app_env)
+    if settings.app_env != "test":
+        try:
+            from app.database import SessionLocal
+            from app.services.site_content import import_overrides_from_file, read_overrides
+
+            async with SessionLocal() as session:
+                existing = await read_overrides(session)
+                if not existing:
+                    imported = await import_overrides_from_file(session)
+                    if imported:
+                        logger.info("Imported %s site override(s) from the JSON file", imported)
+        except Exception:
+            logger.warning("Site override import skipped")
     try:
         yield
     finally:
@@ -146,6 +161,8 @@ def create_app() -> FastAPI:
     app.include_router(social_router, prefix=API_PREFIX)
     app.include_router(site_content_public_router, prefix=API_PREFIX)
     app.include_router(site_content_admin_router, prefix=API_PREFIX)
+    app.include_router(public_settings_router, prefix=API_PREFIX)
+    app.include_router(admin_settings_router, prefix=API_PREFIX)
     return app
 
 

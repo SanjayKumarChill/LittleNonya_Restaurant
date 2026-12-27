@@ -723,6 +723,7 @@
         });
       });
       aside.querySelectorAll("[data-ln-home-special]").forEach(function (el) { el.remove(); });
+      var hasCards = featured.length > 0;
       aside.querySelectorAll(".hss-card:not([data-ln-home-special])").forEach(function (el) {
         var href = String(el.getAttribute("href") || "");
         var isHiddenStatic = (href.indexOf("#christmas") >= 0 && overrides["specials:static:christmas"] && overrides["specials:static:christmas"].text === "hidden")
@@ -764,10 +765,40 @@
         if (moreLink) aside.insertBefore(card, moreLink);
         else aside.appendChild(card);
       });
+      aside.querySelectorAll(".hss-card:not([data-ln-home-special])").forEach(function (el) {
+        if (!el.hidden) hasCards = true;
+      });
+      aside.hidden = !hasCards;
       api.dispatch("contentready", { page: "home-specials" });
     }).catch(function () {
-      /* Preserve existing static featured specials only when API is unavailable */
+      var visibleStatic = false;
+      aside.querySelectorAll(".hss-card").forEach(function (el) {
+        if (!el.hidden) visibleStatic = true;
+      });
+      aside.hidden = !visibleStatic;
     });
+  }
+
+  function applySiteSettings() {
+    if (!api.getSiteSettings) return Promise.resolve();
+    return api.getSiteSettings().then(function (settings) {
+      if (!settings || typeof settings !== "object") return;
+      var amap = doc.querySelector('[data-ln-map="amap"]');
+      var baidu = doc.querySelector('[data-ln-map="baidu"]');
+      if (amap && settings.map_amap_url) amap.setAttribute("href", settings.map_amap_url);
+      if (baidu && settings.map_baidu_url) baidu.setAttribute("href", settings.map_baidu_url);
+      var panel = doc.getElementById("ln-dianping-panel");
+      var link = doc.getElementById("ln-dianping-link");
+      var url = String(settings.dianping_url || "").trim();
+      if (panel) {
+        if (url.indexOf("https://") === 0) {
+          panel.hidden = false;
+          if (link) link.setAttribute("href", url);
+        } else {
+          panel.hidden = true;
+        }
+      }
+    }).catch(function () {});
   }
 
   function applyPublicOverrides() {
@@ -811,6 +842,7 @@
     var token = ++generation;
     activeBranch = null;
     applyPublicOverrides();
+    applySiteSettings();
     var tasks = [
       doc.querySelector("main .filters") ? renderMenu(token) : null,
       (doc.getElementById("specials-hero") || doc.querySelector("main section#purple") || doc.querySelector("main section.menu-block")) && !doc.querySelector("main .filters") ? renderSpecials(token) : null,

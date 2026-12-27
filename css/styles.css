@@ -1385,6 +1385,14 @@ html[data-lang="zh"] .name-en { font-size: 1.02rem; }
   .hero-with-side .hero-frame { min-width: 0; }
 }
 
+.hero-with-side:has(.hero-side-specials[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hero-side-specials[hidden] {
+  display: none !important;
+}
+
 .hero-side-specials {
   display: flex;
   flex-direction: column;

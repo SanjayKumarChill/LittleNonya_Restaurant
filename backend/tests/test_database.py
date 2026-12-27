@@ -120,17 +120,17 @@ def test_get_database_url_uses_settings() -> None:
     assert url.startswith("postgresql+asyncpg://")
 
 
-def test_build_asyncpg_url_and_connect_args_for_supabase_and_sslmode() -> None:
+def test_build_asyncpg_url_and_connect_args_for_sslmode_and_pooler() -> None:
     from app.database import build_asyncpg_url_and_connect_args
 
     clean, args = build_asyncpg_url_and_connect_args(
-        "postgresql+asyncpg://postgres:pw@db.example.supabase.co:5432/postgres"
+        "postgresql+asyncpg://postgres:pw@pgm.example.rds.aliyuncs.com:5432/postgres?sslmode=require"
     )
-    assert clean == "postgresql+asyncpg://postgres:pw@db.example.supabase.co:5432/postgres"
+    assert clean == "postgresql+asyncpg://postgres:pw@pgm.example.rds.aliyuncs.com:5432/postgres"
     assert args == {"ssl": "require"}
 
     clean_pooler, pooler_args = build_asyncpg_url_and_connect_args(
-        "postgresql+asyncpg://postgres.ref:pw@aws-0-ap-south-1.pooler.supabase.com:6543/postgres?sslmode=require&channel_binding=require"
+        "postgresql+asyncpg://user:pw@127.0.0.1:6543/postgres?sslmode=require&channel_binding=require"
     )
     assert "sslmode" not in clean_pooler
     assert "channel_binding" not in clean_pooler

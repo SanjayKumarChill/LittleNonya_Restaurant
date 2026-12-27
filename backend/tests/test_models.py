@@ -30,6 +30,8 @@ from app.models import (
     MenuPrice,
     Restaurant,
     RestaurantOpeningHours,
+    SiteOverride,
+    SiteSetting,
     SocialLink,
     SpecialCollection,
     SpecialCollectionTranslation,
@@ -70,6 +72,8 @@ EXPECTED_TABLES = {
     "gallery_images",
     "gallery_image_translations",
     "social_links",
+    "site_overrides",
+    "site_settings",
 }
 
 MODEL_BY_TABLE = {
@@ -103,6 +107,8 @@ MODEL_BY_TABLE = {
     "gallery_images": GalleryImage,
     "gallery_image_translations": GalleryImageTranslation,
     "social_links": SocialLink,
+    "site_overrides": SiteOverride,
+    "site_settings": SiteSetting,
 }
 
 
@@ -118,15 +124,15 @@ def _index_names(table):
     return {idx.name for idx in table.indexes}
 
 
-def test_all_30_models_registered_in_metadata() -> None:
+def test_all_models_registered_in_metadata() -> None:
     assert set(Base.metadata.tables) == EXPECTED_TABLES
-    assert len(Base.metadata.tables) == 30
+    assert len(Base.metadata.tables) == 32
     assert set(MODEL_BY_TABLE) == EXPECTED_TABLES
 
 
 def test_mapper_configuration_succeeds() -> None:
     configure_mappers()
-    assert len(Base.registry.mappers) >= 30
+    assert len(Base.registry.mappers) >= 32
 
 
 def test_foreign_keys_reference_existing_tables_and_columns() -> None:

@@ -1,53 +1,126 @@
 # Little Nonya (娘惹园)
 
-Static website prototype for the Little Nonya restaurant and bakery. Plain HTML, CSS, and vanilla JavaScript — no build step, package install, or framework.
+Bilingual EN / 中文 website for Little Nonya, a Nyonya and Peranakan restaurant and bakery in Shanghai, plus an admin panel and FastAPI backend.
 
-## Preview locally
+## Architecture
 
-From the repository root:
+- Static public pages (`index.html`, `menu.html`, `specials.html`, and the other pages listed below) with a cream / emerald / gold look.
+- `js/ln-api.js` and `js/ln-content.js` load menu, specials, gallery, restaurant info, copy overrides, and site settings from `/api/v1`.
+- `admin/` is the dashboard. After sign-in, public pages also show Edit Mode (`js/ln-inline-edit.js`).
+- `backend/` is FastAPI + SQLAlchemy + Alembic on plain PostgreSQL.
+- Client copy edits are stored in PostgreSQL. Uploaded photos use Alibaba Cloud OSS in production, with a local-disk fallback for development.
 
-```bash
-python3 -m http.server 8000
-```
+Public pages load fonts from this site and call only this site’s `/api/v1` in production.
 
-Then open [http://localhost:8000](http://localhost:8000).
-
-A Live Server extension (or any static file server) works the same way. Opening the HTML files directly in the browser is fine for a quick look, but a local server is the reliable way to preview.
-
-## Structure
+## Pages
 
 | Path | What it is |
 | --- | --- |
 | `index.html` | Home |
 | `menu.html` | Full menu |
-| `specials.html` | Seasonal specials |
+| `specials.html` | Seasonal specials. A blank page is expected until the client adds specials. |
 | `story.html` | Our story |
 | `experiences.html` | Afternoon tea, catering, experience hall |
-| `gallery.html` | Photo gallery |
-| `visit.html` | Visit and reserve |
+| `gallery.html` | Photo gallery, edited in Edit Mode |
+| `visit.html` | Visit, Amap / Baidu map buttons, and enquiry form |
 | `table-qr.html` | Printable table QR card |
 | `table-menu.html` | Mobile menu opened from the table QR |
-| `feedback.html` | Guest feedback |
-| `privacy.html` | Privacy note |
-| `css/styles.css` | All styles |
-| `js/site.js` | Language toggle, navigation, dish detail, lightbox |
-| `images/brand/` | Logo, monogram, icons |
-| `images/menu/` | Dish photos |
-| `images/places/` | Shop and dining-room photos |
-| `images/qr/` | Table and feedback QR assets |
-| `images/specials/` | Christmas and 紫韵南洋 photos |
-| `favicon.ico` | Site icon |
+| `feedback.html` | Guest feedback, plus a Dianping panel when a URL is configured |
+| `privacy.html` | PIPL privacy notice |
+| `admin/login.html` | Admin sign-in. Bookmark this URL; the public footer does not link to it. |
+| `sitemap.xml` | Public sitemap |
+| `fonts/` | Self-hosted Cormorant Garamond, Outfit, and Noto Serif SC |
 
-## Current features
+## Local run
 
-- Bilingual header toggle (English / 中文). The choice is saved in `localStorage` under `ln-ui-lang`.
-- Home page specials side column (Christmas and 紫韵南洋).
-- Dish detail view on the menu (and specials).
-- Table QR card and the matching mobile menu.
-- Feedback page.
+1. Start PostgreSQL and configure `backend/.env` from `backend/.env.example`.
+2. From `backend/`:
 
-## For collaborators
+```bash
+uv sync --dev
+uv run alembic upgrade head
+uv run python -m app.scripts.import_overrides
+uv run uvicorn app.main:app --reload --port 8001
+```
 
-Prices, address, phone, hours, and WhatsApp / review links are intentionally left blank or marked as placeholders until the client confirms them.
+3. From the repository root:
 
-Suggested dish names and Chinese copy should be reviewed with the client before launch. Treat the current wording as a draft, not final menu copy.
+```bash
+python3 -m http.server 8000
+```
+
+Open http://localhost:8000. On localhost the pages call port 8001 for the API.
+
+Every backend environment variable is listed in `backend/README.md`.
+
+## Admin panel and Edit Mode
+
+Sign in at `/admin/login.html` with the administrator email and password.
+
+The dashboard includes branches, menu categories and items, translations, pricing, availability, specials, enquiries, feedback, site settings, users, roles, sessions, and password. The gallery is managed only in Edit Mode on the public gallery page.
+
+Edit Mode can:
+
+- edit page copy in English and Chinese
+- create, edit, hide, and restore specials
+- restore hidden built-in specials and deleted gallery photos
+- edit restaurant details, hours, and social links
+- set the Dianping URL and Amap / Baidu map links
+- upload photos
+- read the enquiry and feedback inbox
+
+Translations saves change only the language being edited.
+
+The session signs out after 30 minutes of inactivity by default.
+
+## Storage
+
+- Copy overrides and site settings: PostgreSQL tables `site_overrides` and `site_settings`.
+- Import leftover JSON edits with `uv run python -m app.scripts.import_overrides`.
+- Photos: set `OSS_ENDPOINT`, `OSS_BUCKET`, `OSS_ACCESS_KEY_ID`, and `OSS_ACCESS_KEY_SECRET` for Alibaba Cloud OSS. Leave them empty to store files under `backend/data/uploads` during development.
+- If `OSS_PUBLIC_BASE_URL` is empty, uploaded photos are served from `/api/v1/uploads/...` on the same domain.
+
+## Deployment on Alibaba Cloud Hong Kong
+
+Do not deploy from this repository change set; this section is the intended production shape.
+
+1. Run the API on an ECS (or similar) host in Hong Kong.
+2. Use ApsaraDB RDS PostgreSQL. Set `DATABASE_URL` and `DATABASE_SSL_REQUIRE` as required by the instance.
+3. Create an OSS bucket in Hong Kong and set the `OSS_*` variables.
+4. Serve the static files and proxy `/api/v1` to the API on the **same domain**, for example with Nginx:
+
+```nginx
+server {
+  listen 443 ssl;
+  server_name www.example.com;
+  root /var/www/little-nonya;
+  index index.html;
+
+  location /api/v1/ {
+    proxy_pass http://127.0.0.1:8001;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
+
+  location / {
+    try_files $uri $uri/ =404;
+  }
+}
+```
+
+5. Terminate HTTPS on that domain and set `ADMIN_COOKIE_SECURE=true`, production CORS/admin origins, `ADMIN_PASSWORD_RESET_FRONTEND_URL`, `ADMIN_EMAIL`, and SMTP.
+6. Apply `alembic upgrade head` and import overrides.
+7. Hosting is outside mainland China, so an ICP filing is not required for this Hong Kong deployment.
+
+The client still needs to provide the Dianping URL, administrator email, SMTP credentials, OSS bucket details, and any preferred Chinese map search text.
+
+## Current public details already in the site
+
+- Address: B1-12, Twin Lions Plaza, 399 Dong Changzhi Road, Hongkou District, Shanghai, China
+- Chinese address: 中国上海市虹口区东长治路399号双狮汇B1-12
+- Telephone: +86 19821673197
+- Email: yorkyork9898@163.com
+- Hours: available on request
+
+QR codes stay as they are until the final public domain is known.

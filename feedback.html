@@ -11,20 +11,31 @@
       document.documentElement.lang = "zh-Hans";
       document.documentElement.setAttribute("data-lang", "zh");
     }
+    document.addEventListener("DOMContentLoaded", function () {
+      var zh = document.documentElement.getAttribute("data-lang") === "zh";
+      var title = document.querySelector("title");
+      var desc = document.querySelector('meta[name="description"]');
+      if (title) {
+        if (!title.getAttribute("data-en")) title.setAttribute("data-en", title.textContent);
+        title.textContent = zh ? (title.getAttribute("data-zh") || title.textContent) : title.getAttribute("data-en");
+      }
+      if (desc) {
+        if (!desc.getAttribute("data-en")) desc.setAttribute("data-en", desc.getAttribute("content") || "");
+        desc.setAttribute("content", zh ? (desc.getAttribute("data-zh") || desc.getAttribute("content")) : desc.getAttribute("data-en"));
+      }
+    });
   } catch (err) {}
 })();
 </script>
 
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title data-zh="反馈 · Little Nonya">Feedback &middot; Little Nonya</title>
-<meta content="Share your feedback with Little Nonya." name="description"/>
+<title data-zh="反馈 · 娘惹园 Little Nonya · 上海" data-en="Feedback · 娘惹园 Little Nonya · Shanghai">Feedback · 娘惹园 Little Nonya · Shanghai</title>
+<meta content="Share your feedback with Little Nonya (娘惹园) in Shanghai." data-zh="向上海娘惹园 Little Nonya 分享用餐反馈。" name="description"/>
 <meta content="#12352b" name="theme-color"/>
 <link href="favicon.ico" rel="icon"/>
 <link href="images/brand/apple-touch.png" rel="apple-touch-icon"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Noto+Serif+SC:wght@500;600&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="fonts/fonts.css" rel="stylesheet"/>
 <link href="css/styles.css?v=3" rel="stylesheet"/>
 <link href="https://little-nonya.apps.grok.bot/feedback.html" rel="canonical"/>
 <meta content="index, follow" name="robots"/>
@@ -45,6 +56,7 @@
 <meta content="Share your feedback with Little Nonya." name="twitter:description"/>
 <meta content="https://little-nonya.apps.grok.bot/images/places/storefront-wide.jpg" name="twitter:image"/>
 <meta content="Little Nonya 娘惹园 storefront in Shanghai." name="twitter:image:alt"/>
+<!-- Baidu site verification: add <meta name="baidu-site-verification" content="TOKEN_FROM_CLIENT" /> when the client provides the code. -->
 </head>
 <body class="scan-page">
 <a class="skip" data-zh="跳到正文" href="#main">Skip to content</a>
@@ -72,9 +84,10 @@
 </header>
 <section class="section" id="feedback" style="padding-top:0.2rem">
 <div class="wrap">
-<div class="panel">
-<h2 data-zh="Google 评价">Google review</h2>
-<p data-zh="感谢光临。欢迎在下方分享您的反馈，或与我们的团队交流。">We appreciate your visit. Share your feedback below or speak with our team during your visit.</p>
+<div class="panel" id="ln-dianping-panel" hidden>
+<h2 data-zh="大众点评">Dianping review</h2>
+<p data-zh="感谢光临。欢迎在大众点评留下评价，或在下方分享反馈。">We appreciate your visit. Leave a review on Dianping, or share your feedback below.</p>
+<p><a class="btn btn-ghost btn-small" id="ln-dianping-link" data-zh="在大众点评评价" href="#" target="_blank" rel="noopener">Review on Dianping</a></p>
 </div>
 <div class="panel" style="margin-top:1rem">
 <p class="eyebrow" data-zh="客人反馈">Guest feedback</p>
@@ -102,10 +115,10 @@
 <footer class="scan-foot">
 <p><span data-zh="地址">Address</span>: <span data-zh="中国上海市虹口区东长治路399号双狮汇B1-12">B1-12, Twin Lions Plaza, 399 Dong Changzhi Road, Hongkou District, Shanghai, China</span><br/><span data-zh="电话">Telephone</span>: <a href="tel:+8619821673197">+86 19821673197</a><br/><span data-zh="邮箱">Email</span>: <a href="mailto:yorkyork9898@163.com">yorkyork9898@163.com</a></p>
 <p data-zh="Little Nonya &middot; 娘惹园">Little Nonya &middot; <span lang="zh-Hans">娘惹园</span></p>
-<p><a data-zh="菜单" href="table-menu.html">Menu</a> &middot; <a data-zh="桌牌" href="table-qr.html">Table cards</a> &middot; <a data-zh="隐私" href="privacy.html">Privacy</a> &middot; <a data-zh="管理" href="admin/login.html">Admin</a></p>
+<p><a data-zh="菜单" href="table-menu.html">Menu</a> &middot; <a data-zh="桌牌" href="table-qr.html">Table cards</a> &middot; <a data-zh="隐私" href="privacy.html">Privacy</a></p>
 </footer>
-<script src="js/ln-api.js?v=3"></script>
-<script src="js/ln-content.js?v=16"></script>
-<script src="js/site.js?v=8"></script>
+<script src="js/ln-api.js?v=4"></script>
+<script src="js/ln-content.js?v=17"></script>
+<script src="js/site.js?v=9"></script>
 </body>
 </html>

@@ -221,7 +221,7 @@ class OpeningHoursAdminResponse(BaseModel):
 class SocialLinkCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    platform: str = Field(pattern=r"^(wechat|whatsapp|instagram|facebook|google_reviews|xiaohongshu|other)$")
+    platform: str = Field(pattern=r"^(wechat|whatsapp|instagram|facebook|google_reviews|dianping|xiaohongshu|other)$")
     url: HttpUrl
     is_active: bool = True
     sort_order: int = Field(default=0, ge=0)

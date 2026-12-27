@@ -57,7 +57,7 @@
   editCss.href = "css/inline-edit.css?v=5";
   document.head.appendChild(editCss);
   var editScript = document.createElement("script");
-  editScript.src = "js/ln-inline-edit.js?v=15";
+  editScript.src = "js/ln-inline-edit.js?v=16";
   document.body.appendChild(editScript);
 
   var header = document.querySelector(".site-header");
@@ -154,6 +154,16 @@
     document.querySelectorAll("[data-lang-choice]").forEach(function (button) {
       button.setAttribute("aria-pressed", button.getAttribute("data-lang-choice") === lang ? "true" : "false");
     });
+    var title = document.querySelector("title");
+    var desc = document.querySelector('meta[name="description"]');
+    if (title) {
+      if (!title.getAttribute("data-en")) title.setAttribute("data-en", title.textContent);
+      title.textContent = lang === "zh" ? (title.getAttribute("data-zh") || title.textContent) : title.getAttribute("data-en");
+    }
+    if (desc) {
+      if (!desc.getAttribute("data-en")) desc.setAttribute("data-en", desc.getAttribute("content") || "");
+      desc.setAttribute("content", lang === "zh" ? (desc.getAttribute("data-zh") || desc.getAttribute("content")) : desc.getAttribute("data-en"));
+    }
     if (toggle && nav) {
       var label = toggle.querySelector(".sr-only");
       if (label) {

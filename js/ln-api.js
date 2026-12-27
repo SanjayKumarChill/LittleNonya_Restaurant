@@ -307,6 +307,10 @@
     return request("/site/overrides");
   }
 
+  function getSiteSettings() {
+    return request("/site/settings");
+  }
+
   function postFeedback(branch, payload) {
     return request(branchPath(branch, "/feedback"), { method: "POST", body: payload });
   }
@@ -376,6 +380,7 @@
     postEnquiry: postEnquiry,
     postFeedback: postFeedback,
     getSiteOverrides: getSiteOverrides,
+    getSiteSettings: getSiteSettings,
     safeUrl: safeUrl,
     formatPrice: formatPrice,
     dispatch: dispatch

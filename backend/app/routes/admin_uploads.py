@@ -3,21 +3,20 @@ from __future__ import annotations
 import re
 from email.parser import BytesParser
 from email.policy import default as email_default_policy
-from pathlib import Path
 from uuid import uuid4
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
-from fastapi.responses import FileResponse
+from fastapi.responses import Response
 from pydantic import BaseModel
 
 from app.core.config import settings
 from app.services.admin_auth import AdminPrincipal
 from app.services.admin_rbac import require_any_write_permission
+from app.services.object_storage import load_bytes, public_upload_url, store_bytes, uploads_root
 
 admin_router = APIRouter(prefix="/admin/uploads", tags=["admin media uploads"])
 public_router = APIRouter(prefix="/uploads", tags=["media uploads"])
 
-_DEFAULT_UPLOADS_DIR = Path(__file__).resolve().parents[2] / "data" / "uploads"
 _FILENAME_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(jpg|png|webp|gif)$")
 
 _MEDIA_TYPES = {
@@ -33,11 +32,6 @@ class UploadImageResponse(BaseModel):
     filename: str
     content_type: str
     size: int
-
-
-def uploads_root() -> Path:
-    configured = (settings.uploads_dir or "").strip()
-    return Path(configured) if configured else _DEFAULT_UPLOADS_DIR
 
 
 def _sniff_image_ext(data: bytes) -> str | None:
@@ -113,17 +107,12 @@ async def upload_image(
         )
 
     filename = f"{uuid4()}.{ext}"
-    root = uploads_root()
-    root.mkdir(parents=True, exist_ok=True)
-    target = (root / filename).resolve()
-    if target.parent != root.resolve():
-        raise HTTPException(status_code=400, detail="Invalid upload path")
-    target.write_bytes(data)
-
-    public_base = (settings.uploads_public_base_url or "").strip().rstrip("/")
-    url = f"{public_base}/{filename}" if public_base else f"/api/v1/uploads/{filename}"
+    try:
+        await store_bytes(filename, data, _MEDIA_TYPES[ext])
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail="Invalid upload path") from exc
     return UploadImageResponse(
-        url=url,
+        url=public_upload_url(filename),
         filename=filename,
         content_type=_MEDIA_TYPES[ext],
         size=len(data),
@@ -131,16 +120,15 @@ async def upload_image(
 
 
 @public_router.get("/{filename}")
-async def serve_upload(filename: str) -> FileResponse:
+async def serve_upload(filename: str) -> Response:
     if not _FILENAME_RE.match(filename):
         raise HTTPException(status_code=404, detail="File not found")
-    root = uploads_root().resolve()
-    target = (root / filename).resolve()
-    if target.parent != root or not target.is_file():
+    data = await load_bytes(filename)
+    if data is None:
         raise HTTPException(status_code=404, detail="File not found")
     ext = filename.rsplit(".", 1)[1]
-    return FileResponse(
-        path=target,
+    return Response(
+        content=data,
         media_type=_MEDIA_TYPES[ext],
         headers={
             "X-Content-Type-Options": "nosniff",
@@ -148,3 +136,7 @@ async def serve_upload(filename: str) -> FileResponse:
             "Cache-Control": "public, max-age=86400",
         },
     )
+
+
+# Re-export for tests that patch the uploads directory helper.
+__all__ = ["admin_router", "public_router", "uploads_root"]

@@ -131,20 +131,25 @@ async def ensure_admin_access(session: AsyncSession, email: str | None = None, *
     ).scalars().first()
 
     if owner_user is None and configured_password:
-        bootstrap_email = (email or "admin@local").strip().lower()
-        owner_user = AdminUser(
-            username="admin",
-            email=bootstrap_email,
-            password_hash=hash_password(configured_password),
-            role_code=ROLE_CODE,
-            is_active=True,
-        )
-        session.add(owner_user)
-        dirty = True
-        await session.flush()
+        bootstrap_email = (settings.admin_email or email or "").strip().lower()
+        if bootstrap_email and "@" in bootstrap_email and "." in bootstrap_email.split("@")[-1]:
+            owner_user = AdminUser(
+                username="admin",
+                email=bootstrap_email,
+                password_hash=hash_password(configured_password),
+                role_code=ROLE_CODE,
+                is_active=True,
+            )
+            session.add(owner_user)
+            dirty = True
+            await session.flush()
     elif owner_user is not None and configured_password:
         if verify_password(LEGACY_SENTINEL_PASSWORD, owner_user.password_hash):
             owner_user.password_hash = hash_password(configured_password)
+            dirty = True
+        configured_email = (settings.admin_email or "").strip().lower()
+        if configured_email and owner_user.email != configured_email:
+            owner_user.email = configured_email
             dirty = True
 
     # 6. Branch scopes for owner

@@ -164,6 +164,7 @@ async def test_me_returns_only_safe_admin_fields(client: AsyncClient, api_prefix
         "username": "admin",
         "role_code": "owner",
         "permissions": ["menu.read", "restaurant.read"],
+        "idle_timeout_seconds": 1800,
     }
     assert "password_hash" not in body
     assert "session_token" not in response.text
