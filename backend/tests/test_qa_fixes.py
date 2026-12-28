@@ -55,7 +55,9 @@ def test_override_import_corrects_shanghai_typo(tmp_path) -> None:
 
 def test_default_map_settings_use_existing_chinese_address() -> None:
     values = default_settings()
-    assert "双狮汇" in values["map_query_zh"]
+    assert values["address_zh"] == "上海市虹口区东长治路399号双狮汇B1—12娘惹文化馆"
+    assert values["map_query_zh"] == "上海市虹口区东长治路399号双狮汇"
+    assert "双狮汇" in values["map_amap_url"] or "%E5%8F%8C%E7%8B%AE%E6%B1%87" in values["map_amap_url"]
     assert values["map_amap_url"].startswith("https://uri.amap.com/")
     assert values["map_baidu_url"].startswith("https://map.baidu.com/")
     assert values["dianping_url"] == ""

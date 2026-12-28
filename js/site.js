@@ -164,6 +164,20 @@
       if (!desc.getAttribute("data-en")) desc.setAttribute("data-en", desc.getAttribute("content") || "");
       desc.setAttribute("content", lang === "zh" ? (desc.getAttribute("data-zh") || desc.getAttribute("content")) : desc.getAttribute("data-en"));
     }
+    var ld = document.querySelector('script[type="application/ld+json"]');
+    if (ld) {
+      try {
+        var data = JSON.parse(ld.textContent);
+        if (!ld.getAttribute("data-en-street") && data.address) ld.setAttribute("data-en-street", data.address.streetAddress || "");
+        if (data.address) {
+          data.address.streetAddress = lang === "zh"
+            ? "上海市虹口区东长治路399号双狮汇B1—12娘惹文化馆"
+            : (ld.getAttribute("data-en-street") || data.address.streetAddress);
+          data.address.addressLocality = lang === "zh" ? "上海市虹口区" : "Hongkou District, Shanghai";
+        }
+        ld.textContent = JSON.stringify(data);
+      } catch (err) {}
+    }
     if (toggle && nav) {
       var label = toggle.querySelector(".sr-only");
       if (label) {
