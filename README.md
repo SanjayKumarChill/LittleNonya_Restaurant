@@ -113,12 +113,14 @@ server {
 6. Apply `alembic upgrade head` and import overrides.
 7. Hosting is outside mainland China, so an ICP filing is not required for this Hong Kong deployment.
 
-The client still needs to provide the Dianping URL, administrator email, SMTP credentials, OSS bucket details, and any preferred Chinese map search text.
+The admin login email is `ADMIN_EMAIL=yorkyork9898@163.com`. Password-reset mail uses 163 Mail SMTP: `SMTP_HOST=smtp.163.com`, SSL port `465`, `SMTP_USERNAME` and `SMTP_FROM` set to that address, and `SMTP_PASSWORD` set to the 163 authorization code (授权码), not the mailbox password. Do not commit the authorization code.
+
+The client still needs to provide the Dianping URL, the 163 authorization code, and OSS bucket details.
 
 ## Current public details already in the site
 
 - Address: B1-12, Twin Lions Plaza, 399 Dong Changzhi Road, Hongkou District, Shanghai, China
-- Chinese address: 中国上海市虹口区东长治路399号双狮汇B1-12
+- Chinese address: 上海市虹口区东长治路399号双狮汇B1—12娘惹文化馆
 - Telephone: +86 19821673197
 - Email: yorkyork9898@163.com
 - Hours: available on request
