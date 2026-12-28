@@ -24,8 +24,12 @@
     <form id="admin-login-form" class="admin-form" novalidate>
       <div class="admin-form-grid">
         <div class="admin-field admin-field-full">
+          <label for="admin-login-email" data-i18n="label.email">Email</label>
+          <input id="admin-login-email" name="email" type="email" autocomplete="username" required maxlength="255" autofocus>
+        </div>
+        <div class="admin-field admin-field-full">
           <label for="admin-login-password" data-i18n="label.password">Password</label>
-          <input id="admin-login-password" name="password" type="password" autocomplete="current-password" required maxlength="512" autofocus>
+          <input id="admin-login-password" name="password" type="password" autocomplete="current-password" required maxlength="512">
         </div>
       </div>
       <div id="admin-login-message" aria-live="polite"></div>

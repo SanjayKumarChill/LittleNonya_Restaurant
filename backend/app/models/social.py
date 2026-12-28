@@ -27,7 +27,7 @@ class SocialLink(UUIDPrimaryKeyMixin, TimestampMixin, SoftDeleteMixin, Base):
     __table_args__ = (
         ForeignKeyConstraint(["restaurant_id"], ["restaurants.id"], name=fk("social_links_restaurant_id_restaurants"), ondelete="RESTRICT"),
         CheckConstraint(
-            "platform IN ('wechat', 'whatsapp', 'instagram', 'facebook', 'google_reviews', 'xiaohongshu', 'other')",
+            "platform IN ('wechat', 'whatsapp', 'instagram', 'facebook', 'google_reviews', 'dianping', 'xiaohongshu', 'other')",
             name=ck("platform_allowed"),
         ),
         CheckConstraint("url ~ '^https://'", name=ck("url_https")),

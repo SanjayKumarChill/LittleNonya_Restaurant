@@ -69,6 +69,30 @@ async def _replace_translations(session: AsyncSession, model, foreign_field: str
         session.add(model(**data))
 
 
+async def _merge_translations(session: AsyncSession, model, foreign_field: str, entity_id: UUID, values, *, title_field: str = "name") -> None:
+    """Upsert only the languages included in the payload; leave the other language untouched."""
+    existing_rows = (
+        await session.execute(select(model).where(getattr(model, foreign_field) == entity_id))
+    ).scalars().all()
+    by_lang = {row.language_code: row for row in existing_rows}
+    for value in values:
+        current = by_lang.get(value.language_code)
+        if current is None:
+            session.add(
+                model(
+                    **{
+                        foreign_field: entity_id,
+                        "language_code": value.language_code,
+                        title_field: value.name,
+                        "description": value.description,
+                    }
+                )
+            )
+        else:
+            setattr(current, title_field, value.name)
+            current.description = value.description
+
+
 async def _attach_translations(session: AsyncSession, rows: list, model, foreign_field: str, *, title_field: str = "name") -> list[dict]:
     if not rows:
         return []
@@ -141,7 +165,7 @@ async def update_category(session, request, principal, category_id: UUID, payloa
     for field, value in payload.model_dump(exclude_unset=True, exclude={"translations"}).items():
         setattr(category, field, value)
     if payload.translations is not None:
-        await _replace_translations(session, MenuCategoryTranslation, "category_id", category_id, payload.translations)
+        await _merge_translations(session, MenuCategoryTranslation, "category_id", category_id, payload.translations)
     session.add(_audit(request, principal, "menu.category.updated", category_id))
     await session.commit()
     await session.refresh(category)
@@ -216,7 +240,7 @@ async def update_item(session, request, principal, item_id: UUID, payload: ItemU
     for field, value in values.items():
         setattr(item, field, value)
     if payload.translations is not None:
-        await _replace_translations(session, MenuItemTranslation, "item_id", item_id, payload.translations)
+        await _merge_translations(session, MenuItemTranslation, "item_id", item_id, payload.translations)
     session.add(_audit(request, principal, "menu.item.updated", item_id))
     await session.commit()
     await session.refresh(item)
@@ -372,7 +396,7 @@ async def update_collection(session, request, principal, collection_id, payload:
     for field, value in payload.model_dump(exclude_unset=True, exclude={"translations"}).items():
         setattr(collection, field, value)
     if payload.translations is not None:
-        await _replace_translations(session, SpecialCollectionTranslation, "collection_id", collection_id, payload.translations, title_field="title")
+        await _merge_translations(session, SpecialCollectionTranslation, "collection_id", collection_id, payload.translations, title_field="title")
     session.add(_audit(request, principal, "special.collection.updated", collection_id))
     await session.commit()
     await session.refresh(collection)
@@ -466,7 +490,7 @@ async def update_special_item(session, request, principal, item_id, payload: Spe
     for field, value in values.items():
         setattr(item, field, value)
     if payload.translations is not None:
-        await _replace_translations(session, SpecialItemTranslation, "special_item_id", item_id, payload.translations)
+        await _merge_translations(session, SpecialItemTranslation, "special_item_id", item_id, payload.translations)
     session.add(_audit(request, principal, "special.item.updated", item_id))
     await session.commit()
     await session.refresh(item)

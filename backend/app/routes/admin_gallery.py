@@ -88,6 +88,29 @@ async def _replace_translations(session: AsyncSession, image_id: UUID, values) -
         )
 
 
+async def _merge_translations(session: AsyncSession, image_id: UUID, values) -> None:
+    existing_rows = (
+        await session.execute(
+            select(GalleryImageTranslation).where(GalleryImageTranslation.gallery_image_id == image_id)
+        )
+    ).scalars().all()
+    by_lang = {row.language_code: row for row in existing_rows}
+    for item in values:
+        current = by_lang.get(item.language_code)
+        if current is None:
+            session.add(
+                GalleryImageTranslation(
+                    gallery_image_id=image_id,
+                    language_code=item.language_code,
+                    alt_text=item.alt_text,
+                    caption=item.caption,
+                )
+            )
+        else:
+            current.alt_text = item.alt_text
+            current.caption = item.caption
+
+
 @router.get("", response_model=list[AdminGalleryResponse])
 async def list_gallery(
     restaurant_id: UUID | None = Query(default=None),
@@ -207,7 +230,7 @@ async def update_gallery_image(
         for field, value in values.items():
             setattr(row, field, value)
         if payload.translations is not None:
-            await _replace_translations(session, row.id, payload.translations)
+            await _merge_translations(session, row.id, payload.translations)
             if not row.alt_text and payload.translations:
                 row.alt_text = payload.translations[0].alt_text
         session.add(_audit(request, principal, "gallery.updated", row.id, row.restaurant_id))
@@ -248,6 +271,34 @@ async def delete_gallery_image(
         )
         session.add(_audit(request, principal, "gallery.deleted", row.id, row.restaurant_id))
         await session.commit()
+    except HTTPException:
+        raise
+    except SQLAlchemyError as exc:
+        await session.rollback()
+        raise _unavailable(exc) from exc
+
+
+@router.post("/{image_id}/restore", response_model=AdminGalleryResponse)
+async def restore_gallery_image(
+    image_id: UUID,
+    request: Request,
+    principal: AdminPrincipal = Depends(require_any_write_permission("gallery.manage", "menu.manage")),
+    session: AsyncSession = Depends(get_db_session),
+):
+    try:
+        row = (
+            await session.execute(select(GalleryImage).where(GalleryImage.id == image_id))
+        ).scalar_one_or_none()
+        if row is None:
+            raise HTTPException(status_code=404, detail="Gallery image not found")
+        if row.restaurant_id is not None and not await has_restaurant_scope(session, principal, row.restaurant_id):
+            raise HTTPException(status_code=403, detail="Branch access is not permitted")
+        row.deleted_at = None
+        row.is_published = True
+        session.add(_audit(request, principal, "gallery.restored", row.id, row.restaurant_id))
+        await session.commit()
+        await session.refresh(row)
+        return (await _attach_translations(session, [row]))[0]
     except HTTPException:
         raise
     except SQLAlchemyError as exc:

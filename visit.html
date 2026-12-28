@@ -11,20 +11,31 @@
       document.documentElement.lang = "zh-Hans";
       document.documentElement.setAttribute("data-lang", "zh");
     }
+    document.addEventListener("DOMContentLoaded", function () {
+      var zh = document.documentElement.getAttribute("data-lang") === "zh";
+      var title = document.querySelector("title");
+      var desc = document.querySelector('meta[name="description"]');
+      if (title) {
+        if (!title.getAttribute("data-en")) title.setAttribute("data-en", title.textContent);
+        title.textContent = zh ? (title.getAttribute("data-zh") || title.textContent) : title.getAttribute("data-en");
+      }
+      if (desc) {
+        if (!desc.getAttribute("data-en")) desc.setAttribute("data-en", desc.getAttribute("content") || "");
+        desc.setAttribute("content", zh ? (desc.getAttribute("data-zh") || desc.getAttribute("content")) : desc.getAttribute("data-en"));
+      }
+    });
   } catch (err) {}
 })();
 </script>
 
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title data-zh="到店 · Little Nonya">Visit &middot; Little Nonya</title>
-<meta content="Visit Little Nonya at B1-12, Twin Lions Plaza, 399 Dong Changzhi Road, Hongkou District, Shanghai. Call +86 19821673197 or email yorkyork9898@163.com." name="description"/>
+<title data-zh="到店 · 娘惹园 Little Nonya · 上海" data-en="Visit · 娘惹园 Little Nonya · Shanghai">Visit · 娘惹园 Little Nonya · Shanghai</title>
+<meta content="Visit Little Nonya (娘惹园) at B1-12, Twin Lions Plaza, 399 Dong Changzhi Road, Hongkou District, Shanghai. Call +86 19821673197 or email yorkyork9898@163.com." data-zh="到访上海娘惹园 Little Nonya：上海市虹口区东长治路399号双狮汇B1-12。电话 +86 19821673197，邮箱 yorkyork9898@163.com。" name="description"/>
 <meta content="#12352b" name="theme-color"/>
 <link href="favicon.ico" rel="icon"/>
 <link href="images/brand/apple-touch.png" rel="apple-touch-icon"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Noto+Serif+SC:wght@500;600&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="fonts/fonts.css" rel="stylesheet"/>
 <link href="css/styles.css?v=3" rel="stylesheet"/>
 <link href="https://little-nonya.apps.grok.bot/visit.html" rel="canonical"/>
 <meta content="index, follow" name="robots"/>
@@ -45,6 +56,7 @@
 <meta content="Visit Little Nonya at B1-12, Twin Lions Plaza, 399 Dong Changzhi Road, Hongkou District, Shanghai. Call +86 19821673197 or email yorkyork9898@163.com." name="twitter:description"/>
 <meta content="https://little-nonya.apps.grok.bot/images/places/storefront-wide.jpg" name="twitter:image"/>
 <meta content="Little Nonya 娘惹园 storefront in Shanghai." name="twitter:image:alt"/>
+<!-- Baidu site verification: add <meta name="baidu-site-verification" content="TOKEN_FROM_CLIENT" /> when the client provides the code. -->
 </head>
 <body>
 <a class="skip" data-zh="跳到正文" href="#main">Skip to content</a>
@@ -104,7 +116,8 @@
 </li>
 </ul>
 <div class="map-actions">
-<a class="btn btn-ghost btn-small" data-zh="在谷歌地图中打开" href="https://www.google.com/maps/search/?api=1&query=B1-12%2C+Twin+Lions+Plaza%2C+399+Dong+Changzhi+Road%2C+Hongkou+District%2C+Shanghai%2C+China" target="_blank" rel="noopener">Open in Google Maps</a>
+<a class="btn btn-ghost btn-small" data-ln-map="amap" data-zh="高德地图" href="https://uri.amap.com/search?keyword=%E4%B8%AD%E5%9B%BD%E4%B8%8A%E6%B5%B7%E5%B8%82%E8%99%B9%E5%8F%A3%E5%8C%BA%E4%B8%9C%E9%95%BF%E6%B2%BB%E8%B7%AF399%E5%8F%B7%E5%8F%8C%E7%8B%AE%E6%B1%87B1-12&amp;city=%E4%B8%8A%E6%B5%B7" target="_blank" rel="noopener">Amap</a>
+<a class="btn btn-ghost btn-small" data-ln-map="baidu" data-zh="百度地图" href="https://map.baidu.com/search/%E4%B8%AD%E5%9B%BD%E4%B8%8A%E6%B5%B7%E5%B8%82%E8%99%B9%E5%8F%A3%E5%8C%BA%E4%B8%9C%E9%95%BF%E6%B2%BB%E8%B7%AF399%E5%8F%B7%E5%8F%8C%E7%8B%AE%E6%B1%87B1-12" target="_blank" rel="noopener">Baidu Maps</a>
 </div>
 <h3 data-zh="营业时间" style="margin-top:1.4rem">Opening hours</h3>
 <p class="meta" data-ln-field="hours" data-zh="营业时间请致电或来信咨询。">For current opening hours, please call or email us.</p>
@@ -419,11 +432,11 @@
 </div>
 <div class="wrap footer-base">
 <p data-zh="&copy; 2026 娘惹园 Little Nonya。保留所有权利。">&copy; 2026 Little Nonya. All rights reserved.</p>
-<p><a data-zh="隐私说明" href="privacy.html">Privacy note</a> &middot; <a data-zh="管理" href="admin/login.html">Admin</a></p>
+<p><a data-zh="隐私说明" href="privacy.html">Privacy note</a></p>
 </div>
 </footer>
-<script src="js/ln-api.js?v=3"></script>
-<script src="js/ln-content.js?v=16"></script>
-<script src="js/site.js?v=8"></script>
+<script src="js/ln-api.js?v=4"></script>
+<script src="js/ln-content.js?v=17"></script>
+<script src="js/site.js?v=9"></script>
 </body>
 </html>

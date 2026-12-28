@@ -27,8 +27,8 @@
     lastHeartbeat: 0
   };
 
-  var IDLE_TIMEOUT_MS = 60 * 1000;
-  var IDLE_WARN_MS = 45 * 1000;
+  var IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+  var IDLE_WARN_MS = 29 * 60 * 1000;
   var HEARTBEAT_MS = 25 * 1000;
   var STORAGE_ACTIVE_KEY = "ln-admin-last-active";
   var STORAGE_LOGOUT_KEY = "ln-admin-signed-out";
@@ -917,7 +917,6 @@
     var phoneIn = inputControl("text", "phone", b.phone || "");
     var waIn = inputControl("text", "whatsapp", b.whatsapp || "");
     var emailIn = inputControl("email", "email", b.email || "");
-    var mapIn = inputControl("url", "google_maps_url", b.google_maps_url || "", { placeholder: "https://..." });
     var activeIn = inputControl("checkbox", "is_active", b.is_active !== false);
 
     openModal({
@@ -930,7 +929,6 @@
           field("Phone", phoneIn),
           field("WhatsApp", waIn),
           field("Email", emailIn),
-          field("Google Maps URL (https://)", mapIn, true),
           field("Visibility", el("label", { class: "ln-cms-check" }, [activeIn, "Active"]), true)
         ])
       ],
@@ -944,7 +942,6 @@
             phone: nullable(phoneIn.value),
             whatsapp: nullable(waIn.value),
             email: nullable(emailIn.value),
-            google_maps_url: nullable(mapIn.value),
             is_active: activeIn.checked
           }
         }).then(function (updated) {
@@ -1026,6 +1023,7 @@
       { value: "whatsapp", label: "WhatsApp" },
       { value: "instagram", label: "Instagram" },
       { value: "facebook", label: "Facebook" },
+      { value: "dianping", label: "Dianping" },
       { value: "google_reviews", label: "Google Reviews" },
       { value: "xiaohongshu", label: "Xiaohongshu" },
       { value: "other", label: "Other" }
@@ -1737,7 +1735,7 @@
             text: "Delete",
             onclick: function () {
               if (!window.confirm("Delete this specials section and all specials inside it? This cannot be undone.")) return;
-              request("/admin/special-collections/" + encodeURIComponent(col.id) + "/permanent", { method: "DELETE" }).then(function () {
+              request("/admin/special-collections/" + encodeURIComponent(col.id), { method: "DELETE" }).then(function () {
                 toast("Specials deleted");
                 return refreshContent();
               }).catch(function (err) { toast(err.message, "error"); });
@@ -1759,7 +1757,7 @@
             text: "Delete",
             onclick: function () {
               if (!window.confirm("Delete this special from the website and homepage? This cannot be undone.")) return;
-              request("/admin/special-items/" + encodeURIComponent(item.id) + "/permanent", { method: "DELETE" }).then(function () {
+              request("/admin/special-items/" + encodeURIComponent(item.id), { method: "DELETE" }).then(function () {
                 toast("Special deleted (removed from homepage)");
                 return refreshContent();
               }).catch(function (err) { toast(err.message, "error"); });
@@ -1796,8 +1794,8 @@
             class: "ln-cms-btn ln-cms-btn-danger ln-cms-btn-sm",
             text: "Delete",
             onclick: function () {
-              if (!window.confirm("Permanently delete this gallery photo? This cannot be undone.")) return;
-              request("/admin/gallery/" + encodeURIComponent(item.id) + "/permanent", { method: "DELETE" }).then(function () {
+              if (!window.confirm("Delete this gallery photo from the website?")) return;
+              request("/admin/gallery/" + encodeURIComponent(item.id), { method: "DELETE" }).then(function () {
                 toast("Photo deleted");
                 return refreshContent();
               }).catch(function (err) { toast(err.message, "error"); });
@@ -1821,6 +1819,149 @@
     host.parentNode.insertBefore(strip, host);
   }
 
+  function restoreOverride(key, label) {
+    request("/admin/site/overrides/" + encodeURIComponent(key), { method: "DELETE" }).then(function () {
+      delete state.overrides[key];
+      toast((label || "Item") + " restored");
+      return refreshContent();
+    }).catch(function (err) { toast(err.message, "error"); });
+  }
+
+  function injectRestorePanel(token) {
+    var host = document.querySelector("main .page-hero .wrap") || document.querySelector("main");
+    if (!host) return;
+    var hiddenKeys = Object.keys(state.overrides || {}).filter(function (key) {
+      var entry = state.overrides[key];
+      return entry && entry.text === "hidden";
+    });
+    var panel = el("section", { class: "ln-cms-archived-panel ln-cms-subpanel" }, [
+      el("h3", { text: "Hidden or deleted content" }),
+      el("p", { class: "ln-cms-inbox-meta", text: "Restore anything that was hidden from the public website." })
+    ]);
+    var rows = 0;
+    hiddenKeys.forEach(function (key) {
+      rows += 1;
+      var label = key === "specials:static:christmas" ? "Christmas special" : key === "specials:static:purple" ? "紫韵南洋 special" : key;
+      panel.appendChild(el("div", { class: "ln-cms-history-row" }, [
+        el("span", { text: "Hidden: " + label }),
+        el("button", { type: "button", class: "ln-cms-btn ln-cms-btn-sm", text: "Restore", onclick: function () { restoreOverride(key, label); } })
+      ]));
+    });
+    var tasks = [];
+    if (can("special.manage")) {
+      tasks.push(request("/admin/special-collections?include_deleted=true"));
+      tasks.push(request("/admin/special-items?include_deleted=true"));
+    } else {
+      tasks.push(Promise.resolve([]));
+      tasks.push(Promise.resolve([]));
+    }
+    if (canAny(["gallery.manage", "menu.manage"]) && pageName === "gallery") {
+      var q = state.branchId ? "?restaurant_id=" + encodeURIComponent(state.branchId) + "&include_deleted=true" : "?include_deleted=true";
+      tasks.push(request("/admin/gallery" + q));
+    } else {
+      tasks.push(Promise.resolve([]));
+    }
+    Promise.all(tasks).then(function (results) {
+      if (!state.editing || token !== state.injectToken) return;
+      (results[0] || []).filter(function (row) { return row.deleted_at; }).forEach(function (row) {
+        rows += 1;
+        panel.appendChild(el("div", { class: "ln-cms-history-row" }, [
+          el("span", { text: "Deleted specials section: " + (row.collection_code || row.id) }),
+          el("button", {
+            type: "button",
+            class: "ln-cms-btn ln-cms-btn-sm",
+            text: "Restore",
+            onclick: function () {
+              request("/admin/special-collections/" + encodeURIComponent(row.id) + "/restore", { method: "POST" }).then(function () {
+                toast("Specials section restored");
+                return refreshContent();
+              }).catch(function (err) { toast(err.message, "error"); });
+            }
+          })
+        ]));
+      });
+      (results[1] || []).filter(function (row) { return row.deleted_at; }).forEach(function (row) {
+        rows += 1;
+        var name = findTranslation(row.translations, "en").name || row.item_code;
+        panel.appendChild(el("div", { class: "ln-cms-history-row" }, [
+          el("span", { text: "Deleted special: " + name }),
+          el("button", {
+            type: "button",
+            class: "ln-cms-btn ln-cms-btn-sm",
+            text: "Restore",
+            onclick: function () {
+              request("/admin/special-items/" + encodeURIComponent(row.id) + "/restore", { method: "POST" }).then(function () {
+                toast("Special restored");
+                return refreshContent();
+              }).catch(function (err) { toast(err.message, "error"); });
+            }
+          })
+        ]));
+      });
+      (results[2] || []).filter(function (row) { return row.deleted_at; }).forEach(function (row) {
+        rows += 1;
+        panel.appendChild(el("div", { class: "ln-cms-history-row" }, [
+          el("span", { text: "Deleted gallery photo" }),
+          el("button", {
+            type: "button",
+            class: "ln-cms-btn ln-cms-btn-sm",
+            text: "Restore",
+            onclick: function () {
+              request("/admin/gallery/" + encodeURIComponent(row.id) + "/restore", { method: "POST" }).then(function () {
+                toast("Photo restored");
+                return refreshContent();
+              }).catch(function (err) { toast(err.message, "error"); });
+            }
+          })
+        ]));
+      });
+      if (!rows) panel.appendChild(el("p", { class: "ln-cms-inbox-meta", text: "Nothing hidden or deleted." }));
+      host.appendChild(panel);
+    }).catch(function () {
+      if (!rows) panel.appendChild(el("p", { class: "ln-cms-inbox-meta", text: "Nothing hidden or deleted." }));
+      host.appendChild(panel);
+    });
+  }
+
+  function openSiteSettingsModal() {
+    request("/site/settings").then(function (settings) {
+      settings = settings || {};
+      var dianping = inputControl("url", "dianping_url", settings.dianping_url || "", { placeholder: "https://..." });
+      var queryZh = inputControl("text", "map_query_zh", settings.map_query_zh || "", { placeholder: "中文地址或搜索词" });
+      var amap = inputControl("url", "map_amap_url", settings.map_amap_url || "", { placeholder: "https://..." });
+      var baidu = inputControl("url", "map_baidu_url", settings.map_baidu_url || "", { placeholder: "https://..." });
+      var addressZh = inputControl("text", "address_zh", settings.address_zh || "");
+      openModal({
+        title: "Site links and maps",
+        body: [
+          el("div", { class: "ln-cms-grid" }, [
+            field("Dianping review URL (leave empty to hide the panel)", dianping, true),
+            field("Chinese map search text", queryZh, true),
+            field("Amap URL (optional override)", amap, true),
+            field("Baidu Maps URL (optional override)", baidu, true),
+            field("Chinese address", addressZh, true)
+          ])
+        ],
+        onSave: function (ctx) {
+          return request("/admin/site/settings", {
+            method: "PUT",
+            body: {
+              dianping_url: dianping.value.trim(),
+              map_query_zh: queryZh.value.trim(),
+              map_amap_url: amap.value.trim(),
+              map_baidu_url: baidu.value.trim(),
+              address_zh: addressZh.value.trim()
+            }
+          }).then(function () {
+            toast("Site settings saved");
+            ctx.close(true);
+            if (window.LN_CONTENT && window.LN_CONTENT.refresh) return window.LN_CONTENT.refresh();
+          });
+        }
+      });
+    }).catch(function (err) { toast(err.message, "error"); });
+  }
+
   function injectPageControls() {
     var token = (state.injectToken += 1);
     removeInjectedControls();
@@ -1829,6 +1970,16 @@
     if (pageName === "specials") injectSpecialsControls(token);
     if (pageName === "gallery") injectGalleryControls(token);
     if (document.querySelector("main .facts") || document.querySelector("main .detail-list")) injectRestaurantInfoControls();
+    if (pageName === "specials" || pageName === "gallery" || pageName === "index") injectRestorePanel(token);
+    if ((pageName === "visit" || pageName === "feedback" || pageName === "index") && canAny(["site.content.manage", "restaurant.manage"])) {
+      var host = document.querySelector("main .page-hero .wrap") || document.querySelector("main .wrap") || document.querySelector("main");
+      if (host) {
+        host.appendChild(el("div", { class: "ln-cms-strip" }, [
+          el("span", { class: "ln-cms-strip-label", text: "Site settings" }),
+          el("button", { type: "button", class: "ln-cms-btn ln-cms-btn-sm", text: "Edit maps and Dianping link", onclick: openSiteSettingsModal })
+        ]));
+      }
+    }
   }
 
   /* -------- Static Inline Copy Editing -------- */
@@ -2034,7 +2185,7 @@
     } catch (err) {}
     var done = function () {
       if (expired && !fromBroadcast) {
-        toast("Signed out after 1 minute of inactivity", "error");
+        toast("Signed out after 30 minutes of inactivity", "error");
         window.setTimeout(function () { window.location.reload(); }, 900);
       } else {
         window.location.reload();
@@ -2066,7 +2217,7 @@
       state.warnTimer = window.setTimeout(function () {
         if (!state.me || state.loggingOut || state.warned) return;
         state.warned = true;
-        toast("Session inactive — signing out in 15s", "error");
+        toast("Session inactive — signing out in 1 minute", "error");
       }, warnDelay);
     } else if (!state.warned) {
       state.warned = true;
@@ -2166,11 +2317,15 @@
   }
 
   function init() {
-    if (pageName === "admin-inbox") return;
+    if (!cookie("little_nonya_admin_csrf")) return;
     request("/admin/auth/me").then(function (me) {
       if (!me) return;
       state.me = me;
       state.permissions = Array.isArray(me.permissions) ? me.permissions : [];
+      if (me.idle_timeout_seconds) {
+        IDLE_TIMEOUT_MS = Number(me.idle_timeout_seconds) * 1000;
+        IDLE_WARN_MS = Math.max(IDLE_TIMEOUT_MS - 60 * 1000, Math.floor(IDLE_TIMEOUT_MS * 0.9));
+      }
       return Promise.all([
         loadBranches(),
         request("/site/overrides").then(function (data) { state.overrides = data && typeof data === "object" ? data : {}; }).catch(function () {})

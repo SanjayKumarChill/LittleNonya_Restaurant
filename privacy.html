@@ -11,20 +11,31 @@
       document.documentElement.lang = "zh-Hans";
       document.documentElement.setAttribute("data-lang", "zh");
     }
+    document.addEventListener("DOMContentLoaded", function () {
+      var zh = document.documentElement.getAttribute("data-lang") === "zh";
+      var title = document.querySelector("title");
+      var desc = document.querySelector('meta[name="description"]');
+      if (title) {
+        if (!title.getAttribute("data-en")) title.setAttribute("data-en", title.textContent);
+        title.textContent = zh ? (title.getAttribute("data-zh") || title.textContent) : title.getAttribute("data-en");
+      }
+      if (desc) {
+        if (!desc.getAttribute("data-en")) desc.setAttribute("data-en", desc.getAttribute("content") || "");
+        desc.setAttribute("content", zh ? (desc.getAttribute("data-zh") || desc.getAttribute("content")) : desc.getAttribute("data-en"));
+      }
+    });
   } catch (err) {}
 })();
 </script>
 
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title data-zh="隐私 · Little Nonya">Privacy &middot; Little Nonya</title>
-<meta content="Privacy note for Little Nonya: how we handle enquiry and feedback information." name="description"/>
+<title data-zh="隐私 · 娘惹园 Little Nonya · 上海" data-en="Privacy · 娘惹园 Little Nonya · Shanghai">Privacy · 娘惹园 Little Nonya · Shanghai</title>
+<meta content="Privacy notice for Little Nonya (娘惹园) in Shanghai: how enquiry and feedback information is handled under PIPL." data-zh="上海娘惹园 Little Nonya 隐私说明：根据个人信息保护法处理咨询与反馈信息。" name="description"/>
 <meta content="#12352b" name="theme-color"/>
 <link href="favicon.ico" rel="icon"/>
 <link href="images/brand/apple-touch.png" rel="apple-touch-icon"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Noto+Serif+SC:wght@500;600&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="fonts/fonts.css" rel="stylesheet"/>
 <link href="css/styles.css" rel="stylesheet"/>
 <link href="https://little-nonya.apps.grok.bot/privacy.html" rel="canonical"/>
 <meta content="index, follow" name="robots"/>
@@ -45,6 +56,7 @@
 <meta content="Privacy note for Little Nonya: how we handle enquiry and feedback information." name="twitter:description"/>
 <meta content="https://little-nonya.apps.grok.bot/images/places/storefront-wide.jpg" name="twitter:image"/>
 <meta content="Little Nonya 娘惹园 storefront in Shanghai." name="twitter:image:alt"/>
+<!-- Baidu site verification: add <meta name="baidu-site-verification" content="TOKEN_FROM_CLIENT" /> when the client provides the code. -->
 </head>
 <body>
 <a class="skip" data-zh="跳到正文" href="#main">Skip to content</a>
@@ -81,13 +93,15 @@
 <header class="page-hero">
 <div class="wrap prose">
 <p class="eyebrow" data-zh="隐私">Privacy</p>
-<h1 data-zh="这个网站如何处理资料">How this site handles information</h1>
-<p data-zh="这个网站仍在审看阶段，菜单和餐厅资料会由餐厅的公开服务提供。">This website is still under review. Menu and restaurant details come from the restaurant's public service.</p>
-<h2 data-zh="咨询表与反馈表">The enquiry form and the feedback form</h2>
-<p data-zh="到店页的咨询表会把姓名、邮箱和留言发送给餐厅等待处理；反馈表会把评分和留言发送等待审核。餐厅只会将这些资料用于回复咨询或处理反馈。">The Visit page sends names, email addresses and messages to the restaurant for review; the feedback form sends a rating and note for moderation. The restaurant uses these details only to respond or moderate feedback.</p>
-<h2 data-zh="正式公开之前">Before a public launch</h2>
-<p data-zh="若餐厅在新加坡收集个人资料，客人应看到一份正式的隐私说明，并适用个人资料保护法令。这份页面只是简要说明，不是法律政策。">If the restaurant collects personal data in Singapore, guests should see a proper privacy notice and the Personal Data Protection Act applies. This page is a short note, not a legal policy.</p>
-<p data-zh="你提交的咨询或反馈会保留在餐厅的后台记录中，等待餐厅处理。">Submitted enquiries and feedback are kept in the restaurant's records for review.</p>
+<h1 data-zh="个人信息保护说明">Personal information notice</h1>
+<p data-zh="娘惹园 Little Nonya（上海）根据《中华人民共和国个人信息保护法》说明本网站如何处理访客提交的信息。本页是简要说明。">Little Nonya (娘惹园) in Shanghai explains here how this website handles information that guests submit, in line with the Personal Information Protection Law of the People’s Republic of China. This page is a short notice.</p>
+<h2 data-zh="我们收集什么">What we collect</h2>
+<p data-zh="到店页的咨询表会收集姓名、电子邮箱和留言。反馈表会收集用餐感受、留言，以及可选的姓名。浏览菜单、故事、图集或到店资料时，本网站不要求注册账户。">The Visit enquiry form collects a name, email address and message. The feedback form collects how the visit felt, a note, and an optional name. Browsing the menu, story, gallery or visit details does not require an account.</p>
+<h2 data-zh="我们如何使用">How we use it</h2>
+<p data-zh="这些信息只用于回复咨询、处理反馈，以及餐厅内部跟进。我们不会把咨询或反馈内容出售给第三方。">We use this information only to reply to enquiries, handle feedback, and follow up internally. We do not sell enquiry or feedback content to third parties.</p>
+<h2 data-zh="保存与查阅">Storage and access</h2>
+<p data-zh="提交的咨询和反馈保存在餐厅的管理系统中，供授权的餐厅人员查阅和处理。如需查阅、更正或删除你提交的信息，请使用网站上公布的电话或邮箱联系我们。">Submitted enquiries and feedback are stored in the restaurant’s management system for authorised restaurant staff to review and handle. To access, correct or delete information you submitted, contact us using the telephone number or email address published on this website.</p>
+<p data-zh="联系邮箱：yorkyork9898@163.com。电话：+86 19821673197。">Contact email: yorkyork9898@163.com. Telephone: +86 19821673197.</p>
 <p><a data-zh="返回到店页" href="visit.html">Back to Visit</a></p>
 </div>
 </header>
@@ -124,11 +138,11 @@
 </div>
 <div class="wrap footer-base">
 <p data-zh="&copy; 2026 娘惹园 Little Nonya。保留所有权利。">&copy; 2026 Little Nonya. All rights reserved.</p>
-<p><a data-zh="隐私说明" href="privacy.html">Privacy note</a> &middot; <a data-zh="管理" href="admin/login.html">Admin</a></p>
+<p><a data-zh="隐私说明" href="privacy.html">Privacy note</a></p>
 </div>
 </footer>
-<script src="js/ln-api.js?v=3"></script>
-<script src="js/ln-content.js?v=12"></script>
-<script src="js/site.js?v=8"></script>
+<script src="js/ln-api.js?v=4"></script>
+<script src="js/ln-content.js?v=17"></script>
+<script src="js/site.js?v=9"></script>
 </body>
 </html>

@@ -262,6 +262,7 @@ async def me_with_permissions(
         username=principal.username,
         role_code=principal.role_code,
         permissions=permissions,
+        idle_timeout_seconds=settings.admin_session_idle_timeout_seconds,
     )
 
 

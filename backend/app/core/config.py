@@ -26,6 +26,8 @@ class Settings(BaseSettings):
     db_max_overflow: int = Field(default=5, alias="DB_MAX_OVERFLOW")
     db_pool_timeout: int = Field(default=30, alias="DB_POOL_TIMEOUT")
     db_pool_recycle: int = Field(default=1800, alias="DB_POOL_RECYCLE")
+    database_ssl_require: bool = Field(default=False, alias="DATABASE_SSL_REQUIRE")
+    db_disable_statement_cache: bool = Field(default=False, alias="DB_DISABLE_STATEMENT_CACHE")
     admin_session_cookie_name: str = Field(
         default="little_nonya_admin_session", alias="ADMIN_SESSION_COOKIE_NAME"
     )
@@ -46,7 +48,7 @@ class Settings(BaseSettings):
         default=3600, ge=300, le=86400, alias="ADMIN_SESSION_DURATION_SECONDS"
     )
     admin_session_idle_timeout_seconds: int = Field(
-        default=60, ge=30, le=3600, alias="ADMIN_SESSION_IDLE_TIMEOUT_SECONDS"
+        default=1800, ge=30, le=86400, alias="ADMIN_SESSION_IDLE_TIMEOUT_SECONDS"
     )
     admin_allowed_origins: str = Field(
         default="http://localhost:5500,http://127.0.0.1:5500",
@@ -75,10 +77,30 @@ class Settings(BaseSettings):
         default=900, ge=60, le=86400, alias="PUBLIC_FORM_RATE_LIMIT_WINDOW_SECONDS"
     )
     admin_password: str = Field(default="", alias="ADMIN_PASSWORD")
+    admin_email: str = Field(default="", alias="ADMIN_EMAIL")
     site_overrides_path: str = Field(default="", alias="SITE_OVERRIDES_PATH")
     uploads_dir: str = Field(default="", alias="UPLOADS_DIR")
     uploads_public_base_url: str = Field(default="", alias="UPLOADS_PUBLIC_BASE_URL")
     uploads_max_bytes: int = Field(default=8 * 1024 * 1024, ge=1024, le=25 * 1024 * 1024, alias="UPLOADS_MAX_BYTES")
+    smtp_host: str = Field(default="", alias="SMTP_HOST")
+    smtp_port: int = Field(default=465, ge=1, le=65535, alias="SMTP_PORT")
+    smtp_username: str = Field(default="", alias="SMTP_USERNAME")
+    smtp_password: str = Field(default="", alias="SMTP_PASSWORD")
+    smtp_from: str = Field(default="", alias="SMTP_FROM")
+    smtp_use_tls: bool = Field(default=False, alias="SMTP_USE_TLS")
+    smtp_use_ssl: bool = Field(default=True, alias="SMTP_USE_SSL")
+    oss_endpoint: str = Field(default="", alias="OSS_ENDPOINT")
+    oss_bucket: str = Field(default="", alias="OSS_BUCKET")
+    oss_access_key_id: str = Field(default="", alias="OSS_ACCESS_KEY_ID")
+    oss_access_key_secret: str = Field(default="", alias="OSS_ACCESS_KEY_SECRET")
+    oss_public_base_url: str = Field(default="", alias="OSS_PUBLIC_BASE_URL")
+    oss_region: str = Field(default="oss-cn-hongkong", alias="OSS_REGION")
+    oss_prefix: str = Field(default="uploads", alias="OSS_PREFIX")
+    dianping_url: str = Field(default="", alias="DIANPING_URL")
+    map_query_zh: str = Field(default="", alias="MAP_QUERY_ZH")
+    map_amap_url: str = Field(default="", alias="MAP_AMAP_URL")
+    map_baidu_url: str = Field(default="", alias="MAP_BAIDU_URL")
+    address_zh: str = Field(default="", alias="ADDRESS_ZH")
 
     @field_validator("app_env")
     @classmethod
@@ -164,6 +186,11 @@ class Settings(BaseSettings):
             reset_url = urlsplit(self.admin_password_reset_frontend_url)
             if reset_url.scheme != "https" or "localhost" in reset_url.netloc or "127.0.0.1" in reset_url.netloc:
                 raise ValueError("ADMIN_PASSWORD_RESET_FRONTEND_URL must be an HTTPS non-localhost URL in production")
+            email = (self.admin_email or "").strip().lower()
+            if not email or "@" not in email or "." not in email.split("@")[-1] or email.endswith("@local"):
+                raise ValueError("ADMIN_EMAIL must be a real administrator email address in production")
+            if not (self.smtp_host or "").strip() or not (self.smtp_from or "").strip():
+                raise ValueError("SMTP_HOST and SMTP_FROM must be set in production so password-reset email can be sent")
 
 
 settings = Settings()
