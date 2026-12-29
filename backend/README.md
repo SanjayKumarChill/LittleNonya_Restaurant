@@ -47,7 +47,7 @@ uv run python -m app.scripts.import_overrides
 | `DB_POOL_SIZE`, `DB_MAX_OVERFLOW`, `DB_POOL_TIMEOUT`, `DB_POOL_RECYCLE` | Connection pool. |
 | `CORS_ORIGINS` | Comma-separated browser origins. |
 | `LOG_LEVEL` | `INFO` by default. |
-| `ADMIN_EMAIL` | Real administrator email used for login and password reset. |
+| `ADMIN_EMAIL` | Administrator login and password-reset email. Use `yorkyork9898@163.com`. |
 | `ADMIN_PASSWORD` | Initial administrator password. |
 | `ADMIN_SESSION_IDLE_TIMEOUT_SECONDS` | Idle sign-out. Default `1800` (30 minutes). |
 | `ADMIN_SESSION_DURATION_SECONDS` | Absolute session lifetime. Default `3600`. |
@@ -60,8 +60,8 @@ uv run python -m app.scripts.import_overrides
 | `ADMIN_PASSWORD_RESET_FRONTEND_URL` | Reset page, for example `https://example.com/admin/reset-password.html`. |
 | `ADMIN_RATE_LIMIT_*` | Login, forgot-password, and reset rate limits. |
 | `PUBLIC_FORM_RATE_LIMIT`, `PUBLIC_FORM_RATE_LIMIT_WINDOW_SECONDS` | Enquiry and feedback limits. |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM` | Password-reset email. |
-| `SMTP_USE_SSL`, `SMTP_USE_TLS` | Use SSL on 465, or STARTTLS on 587. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM` | Password-reset email. For 163 Mail use `smtp.163.com`, port `465`, username and from `yorkyork9898@163.com`, and the 163 authorization code (授权码) as `SMTP_PASSWORD`. |
+| `SMTP_USE_SSL`, `SMTP_USE_TLS` | For 163 Mail set `SMTP_USE_SSL=true` and `SMTP_USE_TLS=false`. |
 | `OSS_ENDPOINT`, `OSS_BUCKET`, `OSS_ACCESS_KEY_ID`, `OSS_ACCESS_KEY_SECRET` | Alibaba Cloud OSS (S3-compatible). |
 | `OSS_PUBLIC_BASE_URL` | Optional public OSS or CDN base URL. Leave empty to serve photos from `/api/v1/uploads/...`. |
 | `OSS_REGION`, `OSS_PREFIX` | OSS region and object prefix. Hong Kong region is `oss-cn-hongkong`. |
@@ -86,8 +86,22 @@ Serve the static site from the repository root on port 8000. On localhost the pa
 ## Admin login and reset
 
 1. Open `/admin/login.html`.
-2. Sign in with `ADMIN_EMAIL` and the current password.
+2. Sign in with `ADMIN_EMAIL` (`yorkyork9898@163.com`) and the current password.
 3. Use **Forgot password?** to send a reset email. The link opens `/admin/reset-password.html`.
+
+To send that reset email through 163 Mail, set:
+
+```bash
+SMTP_HOST=smtp.163.com
+SMTP_PORT=465
+SMTP_USERNAME=yorkyork9898@163.com
+SMTP_FROM=yorkyork9898@163.com
+SMTP_USE_SSL=true
+SMTP_USE_TLS=false
+SMTP_PASSWORD=the-163-authorization-code
+```
+
+`SMTP_PASSWORD` is the 163 authorization code (授权码) generated in the 163 mailbox settings. It is not the mailbox login password. Do not commit the authorization code.
 
 A failed login always shows `Invalid email or password`.
 

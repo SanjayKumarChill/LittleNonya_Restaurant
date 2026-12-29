@@ -505,7 +505,14 @@
 
       var field = function (name) { return doc.querySelector('[data-ln-field="' + name + '"]'); };
       var address = field("address");
-      if (address && setValue(address, restaurant.address)) address.setAttribute("data-ln-source", "api");
+      if (address && restaurant.address) {
+        address.setAttribute("data-en", restaurant.address);
+        if (!address.getAttribute("data-zh")) {
+          address.setAttribute("data-zh", "上海市虹口区东长治路399号双狮汇B1—12娘惹文化馆");
+        }
+        address.textContent = lang() === "zh" ? address.getAttribute("data-zh") : restaurant.address;
+        address.setAttribute("data-ln-source", "api");
+      }
       var phone = field("phone");
       if (phone) {
         var safePhone = phoneSafe(restaurant.phone);
@@ -787,6 +794,12 @@
       var baidu = doc.querySelector('[data-ln-map="baidu"]');
       if (amap && settings.map_amap_url) amap.setAttribute("href", settings.map_amap_url);
       if (baidu && settings.map_baidu_url) baidu.setAttribute("href", settings.map_baidu_url);
+      if (settings.address_zh) {
+        doc.querySelectorAll('[data-ln-field="address"], [data-ln-address]').forEach(function (el) {
+          el.setAttribute("data-zh", settings.address_zh);
+          if (lang() === "zh") el.textContent = settings.address_zh;
+        });
+      }
       var panel = doc.getElementById("ln-dianping-panel");
       var link = doc.getElementById("ln-dianping-link");
       var url = String(settings.dianping_url || "").trim();

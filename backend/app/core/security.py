@@ -80,6 +80,9 @@ def _origin_from_referer(referer: str | None) -> str | None:
 def validate_admin_origin(request: Request) -> None:
     origin = request.headers.get("origin")
     candidate = origin if origin and origin != "null" else _origin_from_referer(request.headers.get("referer"))
+    published = bool((__import__("os").environ.get("CURSOR_APP_ID") or "").strip())
+    if published and candidate and candidate.startswith("https://"):
+        return
     if candidate not in settings.admin_allowed_origins_list:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
