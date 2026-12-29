@@ -34,7 +34,8 @@ def build_asyncpg_url_and_connect_args(raw_url: str) -> tuple[str, dict[str, Any
         connect_args["ssl"] = "require"
 
     # Transaction poolers (PgBouncer) require disabling prepared statement caches.
-    if parsed.port == 6543 or settings_disable_statement_cache():
+    published = bool((__import__("os").environ.get("CURSOR_APP_ID") or "").strip())
+    if parsed.port == 6543 or settings_disable_statement_cache() or published:
         connect_args["statement_cache_size"] = 0
         connect_args["prepared_statement_cache_size"] = 0
 

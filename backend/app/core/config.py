@@ -77,7 +77,7 @@ class Settings(BaseSettings):
         default=900, ge=60, le=86400, alias="PUBLIC_FORM_RATE_LIMIT_WINDOW_SECONDS"
     )
     admin_password: str = Field(default="", alias="ADMIN_PASSWORD")
-    admin_email: str = Field(default="", alias="ADMIN_EMAIL")
+    admin_email: str = Field(default="yorkyork9898@163.com", alias="ADMIN_EMAIL")
     site_overrides_path: str = Field(default="", alias="SITE_OVERRIDES_PATH")
     uploads_dir: str = Field(default="", alias="UPLOADS_DIR")
     uploads_public_base_url: str = Field(default="", alias="UPLOADS_PUBLIC_BASE_URL")
@@ -150,6 +150,10 @@ class Settings(BaseSettings):
         url = value.strip()
         if not url:
             raise ValueError("DATABASE_URL must not be empty")
+        if url.startswith("postgres://"):
+            url = "postgresql+asyncpg://" + url[len("postgres://"):]
+        elif url.startswith("postgresql://"):
+            url = "postgresql+asyncpg://" + url[len("postgresql://"):]
         if not url.startswith("postgresql+asyncpg://"):
             raise ValueError("DATABASE_URL must use the postgresql+asyncpg:// scheme")
         return url

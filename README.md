@@ -80,6 +80,10 @@ The session signs out after 30 minutes of inactivity by default.
 - Photos: set `OSS_ENDPOINT`, `OSS_BUCKET`, `OSS_ACCESS_KEY_ID`, and `OSS_ACCESS_KEY_SECRET` for Alibaba Cloud OSS. Leave them empty to store files under `backend/data/uploads` during development.
 - If `OSS_PUBLIC_BASE_URL` is empty, uploaded photos are served from `/api/v1/uploads/...` on the same domain.
 
+## Temporary same-origin test host
+
+`server.py` serves the public pages, admin screens, and `/api/v1` together. On a Grok Build test host, set `RUN_STARTUP_MIGRATE=1` only for a local same-origin check. The published host sets `CURSOR_APP_ID`, runs migrations, and seeds the Shanghai branch from the address already on the site. This path does not replace the Alibaba Cloud Hong Kong deployment below.
+
 ## Deployment on Alibaba Cloud Hong Kong
 
 Do not deploy from this repository change set; this section is the intended production shape.

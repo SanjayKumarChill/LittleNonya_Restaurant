@@ -34,7 +34,7 @@
   }
 
   function localApiDefault() {
-    if (!isLocalHost(window.location.hostname) || window.location.port === "8001") return DEFAULT_BASE;
+    if (!isLocalHost(window.location.hostname) || (window.location.port !== "8000" && window.location.port !== "5500")) return DEFAULT_BASE;
     return window.location.protocol + "//" + window.location.hostname + ":8001/api/v1";
   }
 

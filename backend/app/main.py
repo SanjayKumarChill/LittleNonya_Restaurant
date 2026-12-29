@@ -52,6 +52,22 @@ def _safe_validation_errors(exc: RequestValidationError) -> list[dict[str, objec
 async def lifespan(app: FastAPI):
     settings.validate_for_environment()
     logger.info("Starting %s (%s)", settings.app_name, settings.app_env)
+    from app.services.test_deploy import published_host, run_migrations, seed_minimum_records, should_prepare_database
+
+    if published_host():
+        settings.admin_cookie_secure = True
+    if should_prepare_database():
+        try:
+            import asyncio
+
+            await asyncio.to_thread(run_migrations)
+            from app.database import SessionLocal
+
+            async with SessionLocal() as session:
+                await seed_minimum_records(session)
+        except Exception:
+            logger.exception("Test deployment database setup failed")
+            raise
     if settings.app_env != "test":
         try:
             from app.database import SessionLocal
@@ -83,14 +99,19 @@ def create_app() -> FastAPI:
         openapi_url=None if is_prod else "/openapi.json",
     )
 
-    app.add_middleware(
-        CORSMiddleware,
-        allow_origins=settings.cors_origins_list,
-        allow_credentials=True,
-        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Accept", "Content-Type", "X-CSRF-Token"],
-        allow_private_network=True,
-    )
+    from app.services.test_deploy import published_host
+
+    cors_kwargs = {
+        "allow_credentials": True,
+        "allow_methods": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        "allow_headers": ["Accept", "Content-Type", "X-CSRF-Token"],
+        "allow_private_network": True,
+    }
+    if published_host():
+        cors_kwargs["allow_origin_regex"] = r"https://.*"
+    else:
+        cors_kwargs["allow_origins"] = settings.cors_origins_list
+    app.add_middleware(CORSMiddleware, **cors_kwargs)
 
     @app.middleware("http")
     async def security_headers_middleware(request: Request, call_next):
@@ -108,6 +129,8 @@ def create_app() -> FastAPI:
             response.headers.setdefault(
                 "Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; sandbox"
             )
+        if published_host():
+            response.headers["X-Robots-Tag"] = "noindex, nofollow"
         if request.url.path.startswith(f"{API_PREFIX}/admin"):
             response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, private"
             response.headers["Pragma"] = "no-cache"

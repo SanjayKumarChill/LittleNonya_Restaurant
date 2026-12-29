@@ -81,8 +81,10 @@ def test_environment_configuration_defaults() -> None:
 
 
 def test_database_url_validation() -> None:
+    converted = Settings(DATABASE_URL="postgresql://user:pass@test.invalid/db", _env_file=None)
+    assert converted.database_url.startswith("postgresql+asyncpg://")
     with pytest.raises(ValueError):
-        Settings(DATABASE_URL="postgresql://user:pass@test.invalid/db", _env_file=None)
+        Settings(DATABASE_URL="mysql://user:pass@test.invalid/db", _env_file=None)
 
 
 def test_database_url_is_required(monkeypatch: pytest.MonkeyPatch) -> None:
