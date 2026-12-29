@@ -41,11 +41,14 @@
   function normalizedBase(value, forceLocalPort) {
     var raw = String(value || DEFAULT_BASE).trim().replace(/\/+$/, "");
     if (!raw) return DEFAULT_BASE;
-    if (raw.indexOf("//") === 0) return DEFAULT_BASE;
-    if (raw.charAt(0) === "/") return raw;
+    if (raw.indexOf("\\") !== -1 || raw.indexOf("//") === 0) return DEFAULT_BASE;
     try {
       var parsed = new URL(raw, window.location.href);
-      if (parsed.origin === window.location.origin) return parsed.origin + parsed.pathname.replace(/\/+$/, "");
+      if (parsed.username || parsed.password) return DEFAULT_BASE;
+      if (parsed.origin === window.location.origin) {
+        var samePath = parsed.pathname.replace(/\/+$/, "");
+        return samePath.charAt(0) === "/" ? samePath : DEFAULT_BASE;
+      }
       if (isLocalHost(parsed.hostname) && isLocalHost(window.location.hostname)) {
         var path = parsed.pathname.replace(/\/+$/, "") || "/api/v1";
         var port = forceLocalPort ? "8001" : (parsed.port || "8001");

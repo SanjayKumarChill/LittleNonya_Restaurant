@@ -30,13 +30,19 @@
   function allowedBase(candidate) {
     var base = text(candidate).trim().replace(/\/+$/, "");
     if (!base) return DEFAULT_BASE;
-    if (/^\.{0,2}\//.test(base) || base.charAt(0) === "/") return base;
+    if (base.indexOf("\\") !== -1 || base.indexOf("//") === 0) return DEFAULT_BASE;
     try {
       var parsed = new URL(base, global.location && global.location.href ? global.location.href : undefined);
       if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return DEFAULT_BASE;
+      if (parsed.username || parsed.password) return DEFAULT_BASE;
       var sameOrigin = global.location && parsed.origin === global.location.origin;
       var localDev = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(parsed.hostname);
-      return sameOrigin || localDev ? parsed.origin + parsed.pathname.replace(/\/+$/, "") : DEFAULT_BASE;
+      if (!sameOrigin && !localDev) return DEFAULT_BASE;
+      if (sameOrigin && base.charAt(0) === "/") {
+        var path = parsed.pathname.replace(/\/+$/, "");
+        return path.charAt(0) === "/" ? path : DEFAULT_BASE;
+      }
+      return parsed.origin + parsed.pathname.replace(/\/+$/, "");
     } catch (err) {
       return DEFAULT_BASE;
     }
